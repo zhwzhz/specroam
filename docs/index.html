@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SpecRoam 漫测 · AI 原生跨端测试框架</title>
+    <meta
+      name="description"
+      content="描述测试目标，交给 AI 探索 Web 和 Android 上的操作路径。用独立回放验证结果，再导出可重复执行的 YAML 测试用例。支持 Python 和 TypeScript。"
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="canonical" href="https://zhwzhz.github.io/specroam/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://zhwzhz.github.io/specroam/" />
+    <link rel="alternate" hreflang="en" href="https://zhwzhz.github.io/specroam/?lang=en" />
+    <meta property="og:title" content="SpecRoam 漫测 · AI-native testing for Web and Android" />
+    <meta
+      property="og:description"
+      content="让 AI 探路，让测试可复现。Explore with AI and replay verified paths as YAML tests."
+    />
+    <meta property="og:url" content="https://zhwzhz.github.io/specroam/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://zhwzhz.github.io/specroam/images/studio.png" />
+    <link rel="icon" href="brand/specroam.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="brand/specroam.png" />
+    <link rel="stylesheet" href="site.css" />
+    <script defer src="site.js"></script>
+  </head>
+  <body id="home">
+    <a class="skip" href="#main"><span data-en="Skip to content">跳至正文</span></a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#home"
+          ><img src="brand/specroam.svg" alt="" width="48" height="48" />SpecRoam<span>漫测</span></a
+        >
+        <nav id="nav">
+          <a href="#demo"><span data-en="Demo">探索演示</span></a>
+          <a href="#studio"><span data-en="Studio">工作台</span></a>
+          <a href="#start"><span data-en="Quick start">快速开始</span></a>
+          <a href="https://github.com/zhwzhz/specroam/blob/main/GUIDE.md"
+            ><span data-en="Docs (中文)">文档</span
+            ><svg class="icon" aria-hidden="true"><use href="images/icons.svg#arrow-up-right"></use></svg
+          ></a>
+        </nav>
+        <div class="tools">
+          <button id="lang" lang="en" aria-label="Switch to English">
+            <svg class="icon" aria-hidden="true"><use href="images/icons.svg#globe"></use></svg
+            ><span>EN</span>
+          </button>
+          <a class="github" href="https://github.com/zhwzhz/specroam"
+            ><svg class="icon" aria-hidden="true"><use href="images/icons.svg#github"></use></svg>GitHub</a
+          >
+          <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="菜单" data-label="Menu">
+            <svg class="icon" aria-hidden="true"><use href="images/icons.svg#menu"></use></svg
+            ><svg class="icon" aria-hidden="true"><use href="images/icons.svg#x"></use></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <section class="wrap hero">
+        <div class="intro">
+          <a class="release" href="https://github.com/zhwzhz/specroam/releases/tag/v0.6.0"
+            ><i></i>v0.6.0 <span data-en="is out">已发布</span
+            ><svg class="icon" aria-hidden="true"><use href="images/icons.svg#arrow-up-right"></use></svg
+          ></a>
+          <h1>
+            <span data-en="Let AI explore.">让 AI 探路，</span><br /><span data-en="Replay ">让测试</span
+            ><em data-en="every step">可复现</em><span class="stop" data-en=".">。</span>
+          </h1>
+          <p
+            data-en="SpecRoam is an AI-native testing framework for Web and Android. Describe a goal, let AI find a path, then export the verified replay as a reusable YAML test."
+          >
+            SpecRoam 是面向 Web 和 Android 的 AI 原生测试框架。用自然语言描述目标，让 AI
+            探索跨端操作路径，回放验证后导出可复用的 YAML 用例。
+          </p>
+          <div class="actions">
+            <a class="button primary" href="#start"
+              ><span data-en="Get started">快速开始</span
+              ><svg class="icon" aria-hidden="true"><use href="images/icons.svg#arrow-right"></use></svg
+            ></a>
+            <a class="button secondary" href="#demo"
+              ><svg class="icon" aria-hidden="true"><use href="images/icons.svg#play"></use></svg
+              ><span data-en="View demo">查看演示</span></a
+            >
+          </div>
+        </div>
+        <img
+          class="expedition"
+          src="images/expedition.webp"
+          width="1448"
+          height="1086"
+          alt=""
+          fetchpriority="high"
+        />
+      </section>
+
+      <ul class="wrap facts">
+        <li>
+          <svg class="icon" aria-hidden="true"><use href="images/icons.svg#monitor"></use></svg>Web &amp;
+          Android
+        </li>
+        <li>
+          <svg class="icon" aria-hidden="true"><use href="images/icons.svg#code-xml"></use></svg>Python &amp;
+          TypeScript
+        </li>
+        <li>
+          <svg class="icon" aria-hidden="true"><use href="images/icons.svg#lock-keyhole"></use></svg
+          ><span data-en="Local-first">本地优先</span>
+        </li>
+        <li>
+          <svg class="icon" aria-hidden="true"><use href="images/icons.svg#scale"></use></svg
+          ><span data-en="Apache-2.0">Apache-2.0 开源</span>
+        </li>
+      </ul>
+
+      <section id="demo" class="wrap block">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">
+              <svg class="icon" aria-hidden="true"><use href="images/icons.svg#route"></use></svg>AGENT DEMO
+            </div>
+            <h2 data-en="One goal, two paths">同一个目标，两条探索路径</h2>
+          </div>
+          <div class="switch" role="group" aria-label="选择平台" data-label="Select platform">
+            <button data-platform="web" aria-pressed="true">
+              <svg class="icon" aria-hidden="true"><use href="images/icons.svg#monitor"></use></svg>Web
+            </button>
+            <button data-platform="android" aria-pressed="false">
+              <svg class="icon" aria-hidden="true"><use href="images/icons.svg#smartphone"></use></svg>Android
+            </button>
+          </div>
+        </div>
+        <div class="run">
+          <div class="flow">
+            <div class="mission">
+              <strong data-en="Test goal">测试目标</strong>
+              <p
+                data-en="Find “蓝牙耳机” (Bluetooth headphones), open the details and check that the price equals 299.00."
+              >
+                查找“蓝牙耳机”，打开商品详情，验证价格等于“299.00”。
+              </p>
+            </div>
+            <ol id="steps"></ol>
+            <div class="result">
+              <span
+                ><svg class="icon" aria-hidden="true"><use href="images/icons.svg#circle-check"></use></svg
+                ><span data-en="Replay passed">独立回放通过</span></span
+              >
+              <a href="demo/web.yaml" id="yaml" download="specroam-web.yaml"
+                ><svg class="icon" aria-hidden="true"><use href="images/icons.svg#download"></use></svg
+                ><span data-en="Get YAML">下载 YAML</span></a
+              >
+            </div>
+          </div>
+          <div class="viewer">
+            <figure>
+              <div class="frame">
+                <img
+                  id="shot"
+                  src="demo/web-5.png"
+                  width="1152"
+                  height="720"
+                  alt="商品价格断言"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption>
+                <div class="player">
+                  <button id="prev" aria-label="上一步" data-label="Previous step">
+                    <svg class="icon" aria-hidden="true">
+                      <use href="images/icons.svg#chevron-left"></use>
+                    </svg>
+                  </button>
+                  <span id="position" aria-live="polite">05 / 05</span>
+                  <button id="next" aria-label="下一步" data-label="Next step">
+                    <svg class="icon" aria-hidden="true">
+                      <use href="images/icons.svg#chevron-right"></use>
+                    </svg>
+                  </button>
+                </div>
+                <span class="operation" id="operation">assert · id:price</span>
+                <button
+                  class="expand"
+                  id="view-step"
+                  aria-label="放大步骤截图"
+                  data-label="Enlarge screenshot"
+                >
+                  <svg class="icon" aria-hidden="true"><use href="images/icons.svg#maximize-2"></use></svg>
+                </button>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+        <p
+          class="caption"
+          data-en="These are saved screenshots from two local Qwen3-VL-2B runs. Select a step to inspect the screen before the action. Android has one extra confirmation."
+        >
+          演示取自本地 Qwen3-VL-2B 的两次真实运行。选择步骤查看操作前的页面，切到 Android
+          可以看到多出的一次确认。
+        </p>
+        <noscript>请启用 JavaScript 查看逐步截图。<a href="demo/android.yaml">下载 Android YAML</a></noscript>
+      </section>
+
+      <section id="studio">
+        <div class="wrap block studio">
+          <div>
+            <div class="eyebrow">
+              <svg class="icon" aria-hidden="true"><use href="images/icons.svg#scan-eye"></use></svg>SPECROAM
+              STUDIO
+            </div>
+            <h2 data-en="Review each decision">看清 AI 的每一步</h2>
+            <p
+              data-en="Follow the agent in the local Studio. Inspect each screenshot and assertion, then edit a verified path in the flow editor. Studio currently uses Chinese."
+            >
+              在本地工作台跟踪探索进度，逐步核对截图、操作与断言。回放通过后，可以在流程编辑器里继续修改用例。
+            </p>
+            <ul class="checks">
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="images/icons.svg#check"></use></svg
+                ><span data-en="Limit allowed controls and stop a run at any time"
+                  >限定允许操作的控件，随时停止探索</span
+                >
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="images/icons.svg#check"></use></svg
+                ><span data-en="Check values independently with the runner">由运行器独立读取并核对结果</span>
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="images/icons.svg#check"></use></svg
+                ><span data-en="Verify in a fresh session and rerun without a model"
+                  >用新会话验证路径，后续回归无需模型</span
+                >
+              </li>
+            </ul>
+            <a class="text-link" href="https://github.com/zhwzhz/specroam/blob/main/AGENT.md"
+              ><span data-en="Read the agent guide (中文)">阅读自主探索指南</span
+              ><svg class="icon" aria-hidden="true"><use href="images/icons.svg#arrow-up-right"></use></svg
+            ></a>
+          </div>
+          <button id="view-studio" aria-label="放大工作台截图" data-label="Enlarge Studio screenshot">
+            <img src="images/studio.png" alt="SpecRoam Studio" width="1440" height="1064" loading="lazy" />
+            <span class="expand"
+              ><svg class="icon" aria-hidden="true"><use href="images/icons.svg#maximize-2"></use></svg
+            ></span>
+          </button>
+        </div>
+      </section>
+
+      <section id="start" class="wrap block start">
+        <div>
+          <div class="eyebrow">
+            <svg class="icon" aria-hidden="true"><use href="images/icons.svg#terminal"></use></svg>QUICK START
+          </div>
+          <h2 data-en="Run your first test">跑通第一个测试</h2>
+          <p
+            data-en="Start with Git, Node.js 24 and Edge on Windows. Run the PowerShell commands to try the local storefront. The demo uses rules and needs no model or API key."
+          >
+            在 Windows 上准备好 Git、Node.js 24 和 Edge。在 PowerShell
+            里运行示例，用本地规则测试内置商品页，无需模型或 API 密钥。
+          </p>
+          <div class="reading">
+            <a href="https://github.com/zhwzhz/specroam/blob/main/GUIDE.md"
+              ><svg class="icon" aria-hidden="true"><use href="images/icons.svg#book-open"></use></svg
+              ><span data-en="Setup and SDKs (中文)">安装与 SDK 指南</span
+              ><svg class="icon" aria-hidden="true"><use href="images/icons.svg#arrow-up-right"></use></svg
+            ></a>
+            <a href="https://github.com/zhwzhz/specroam/releases/tag/v0.6.0"
+              ><svg class="icon" aria-hidden="true"><use href="images/icons.svg#package"></use></svg
+              ><span data-en="Download v0.6.0">下载 v0.6.0</span
+              ><svg class="icon" aria-hidden="true"><use href="images/icons.svg#arrow-up-right"></use></svg
+            ></a>
+          </div>
+        </div>
+        <div class="terminal">
+          <div class="terminal-top">
+            <div role="group" aria-label="选择示例" data-label="Select example">
+              <button data-sample="cli" aria-pressed="true">CLI</button>
+              <button data-sample="python" aria-pressed="false">Python</button>
+              <button data-sample="ts" aria-pressed="false">TypeScript</button>
+            </div>
+            <button id="copy">
+              <svg class="icon" aria-hidden="true"><use href="images/icons.svg#copy"></use></svg
+              ><span data-en="Copy">复制</span>
+            </button>
+          </div>
+          <pre tabindex="0"><code id="cli">git clone https://github.com/zhwzhz/specroam.git
+cd specroam
+npm.cmd ci
+npm.cmd run demo:agent
+.\specroam.cmd studio</code><code id="python" hidden>from specroam import Runner
+
+with Runner.local() as runner:
+    task = runner.explore(
+        'Find "蓝牙耳机", verify price equals "299.00"',
+        platform="web", planner="heuristic"
+    )
+    run, report, yaml = task.exploration()
+    print(run.verdict, yaml)</code><code id="ts" hidden>import { Runner } from '@specroam/sdk';
+
+async function main() {
+  await using runner = await Runner.local();
+  const task = await runner.explore(
+    'Find "蓝牙耳机", verify price equals "299.00"',
+    { platform: 'web', planner: 'heuristic' }
+  );
+  const { run, regressionYaml } = await task.exploration();
+  console.log(run.verdict, regressionYaml);
+}
+
+main().catch(console.error);</code></pre>
+          <p id="cli-note" data-en="Look for PASS, then open 127.0.0.1:4816/#agent in your browser.">
+            看到 PASS 并启动工作台后，访问 127.0.0.1:4816/#agent。
+          </p>
+          <p
+            id="sdk-note"
+            hidden
+            data-en="Install the SDK first. Set SPECROAM_ROOT to the built project root."
+          >
+            先安装对应的 SDK，并将 SPECROAM_ROOT 指向完成构建的项目根目录。
+          </p>
+          <span role="status" id="copy-status"></span>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <a class="brand" href="#home"
+          ><img src="brand/specroam.svg" alt="" width="48" height="48" />SpecRoam<span>漫测</span></a
+        >
+        <div>
+          <span data-en="Logo">下载标志</span> <a href="brand/specroam.svg" download>SVG</a>
+          <a href="brand/specroam.png" download>PNG</a>
+        </div>
+        <div>
+          <a href="https://github.com/zhwzhz/specroam">GitHub</a
+          ><a href="https://github.com/zhwzhz/specroam/issues"><span data-en="Issues">反馈问题</span></a
+          ><a href="https://github.com/zhwzhz/specroam/blob/main/LICENSE">Apache-2.0</a>
+        </div>
+      </div>
+    </footer>
+    <dialog aria-label="截图预览" data-label="Screenshot preview">
+      <button id="close" aria-label="关闭" data-label="Close">
+        <svg class="icon" aria-hidden="true"><use href="images/icons.svg#x"></use></svg>
+      </button>
+      <img alt="" />
+    </dialog>
+  </body>
+</html>

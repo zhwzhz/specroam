@@ -117,17 +117,8 @@ aside {
   padding-left: 3px;
 }
 .logo {
-  height: 33px;
-  width: 33px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #4e68fa, #3642c6);
-  display: grid;
-  place-items: center;
-  color: white;
-}
-.logo .ic {
-  width: 24px;
-  height: 24px;
+  width: 38px;
+  height: 38px;
 }
 .brand strong {
   font-size: 19px;

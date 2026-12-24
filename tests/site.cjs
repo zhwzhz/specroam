@@ -1,0 +1,135 @@
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const { once } = require('node:events');
+const { readFileSync, readdirSync } = require('node:fs');
+const { createServer } = require('node:http');
+const { extname, join } = require('node:path');
+const { parse } = require('yaml');
+
+// Mirror the Pages project prefix. Only serve files listed under docs.
+async function serve() {
+  const types = {
+    '.html': 'text/html; charset=utf-8',
+    '.js': 'text/javascript; charset=utf-8',
+    '.css': 'text/css',
+    '.svg': 'image/svg+xml',
+    '.png': 'image/png',
+    '.webp': 'image/webp',
+    '.yaml': 'application/yaml',
+  };
+  const files = new Map();
+  for (const file of readdirSync('docs', { recursive: true })) {
+    if (types[extname(file)]) files.set('/specroam/' + file.replaceAll('\\', '/'), file);
+  }
+  files.set('/specroam/', 'index.html');
+  const server = createServer((req, res) => {
+    const file = files.get(req.url.split('?')[0]);
+    if (!file) return res.writeHead(404).end();
+    res.setHeader('content-type', types[extname(file)]);
+    res.end(readFileSync(join('docs', file)));
+  }).listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  return server;
+}
+
+async function checkDownload(page, selector, file) {
+  const [download] = await Promise.all([page.waitForEvent('download'), page.click(selector)]);
+  assert.equal(await download.failure(), null);
+  assert.deepEqual(readFileSync(await download.path()), readFileSync(join('docs', file)), file);
+}
+
+async function main() {
+  const remote = process.env.SPECROAM_SITE_URL;
+  const server = remote ? null : await serve();
+  const base = remote || `http://127.0.0.1:${server.address().port}/specroam/`;
+  let browser;
+  try {
+    browser = await chromium.launch({ channel: 'msedge' });
+    const page = await browser.newPage({
+      viewport: { width: 1440, height: 900 },
+      reducedMotion: 'reduce',
+      permissions: ['clipboard-read', 'clipboard-write'],
+    });
+    page.setDefaultTimeout(remote ? 30000 : 8000);
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    page.on('response', (r) => {
+      if (r.status() >= 400) errors.push([r.status(), r.url()]);
+    });
+    const response = await page.goto(base);
+    assert.equal(response.status(), 200);
+    assert.equal(await page.getAttribute('html', 'lang'), 'zh-CN');
+    assert.match(await page.innerText('h1'), /可复现/);
+    await page.click('.secondary');
+    for (const platform of ['web', 'android']) {
+      const file = `demo/${platform}.yaml`;
+      const { steps } = parse(readFileSync(join('docs', file), 'utf8'));
+      await page.click(`[data-platform="${platform}"]`);
+      assert.equal(await page.locator('#steps button').count(), steps.length);
+      for (const [i, step] of steps.entries()) {
+        await page.locator('#steps button').nth(i).click();
+        assert.equal(await page.innerText('#operation'), `${step.op} · ${step.target}`);
+        assert.equal(await page.getAttribute('#shot', 'src'), `demo/${platform}-${i + 1}.png`);
+        await page.locator('#shot').evaluate((img) => img.decode());
+      }
+      await page.click('#prev');
+      await page.click('#next');
+      assert.ok(await page.isDisabled('#next'));
+      await checkDownload(page, '#yaml', file);
+    }
+    for (const id of ['view-step', 'view-studio']) {
+      await page.click('#' + id);
+      await page.locator('dialog[open] img').evaluate((img) => img.decode());
+      await page.keyboard.press('Escape');
+      await page.waitForSelector('dialog', { state: 'hidden' });
+    }
+    for (const name of ['cli', 'python', 'ts']) {
+      await page.click(`[data-sample="${name}"]`);
+      await page.click('#copy');
+      const code = await page.textContent('#' + name);
+      const copied = await page.evaluate(() => navigator.clipboard.readText());
+      assert.equal(copied.replaceAll('\r\n', '\n'), code);
+    }
+    for (const ext of ['svg', 'png']) {
+      const file = 'brand/specroam.' + ext;
+      await checkDownload(page, `a[href="${file}"]`, file);
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.click('#lang');
+    await page.waitForSelector('html[lang=en]');
+    assert.match(await page.innerText('h1'), /Replay/);
+    await page.click('#menu');
+    await page.click('nav a[href="#start"]');
+    assert.equal(new URL(page.url()).hash, '#start');
+    assert.equal(await page.getAttribute('#menu', 'aria-expanded'), 'false');
+    for (const language of ['en', 'zh-CN']) {
+      if (language === 'zh-CN') {
+        await page.click('#lang');
+        await page.waitForSelector('html[lang=zh-CN]');
+      }
+      await page.evaluate(() =>
+        Promise.all([...document.images].filter((img) => img.src).map((img) => img.decode())),
+      );
+      for (const width of [320, 390, 768, 1024, 1440]) {
+        await page.setViewportSize({ width, height: 850 });
+        assert.equal(
+          await page.evaluate(() => document.documentElement.scrollWidth),
+          width,
+          language + ' at ' + width,
+        );
+      }
+    }
+    assert.deepEqual(errors, []);
+    console.log(
+      'Site passed. Both languages, 11 steps, downloads, code samples and mobile layout.',
+      base,
+    );
+  } finally {
+    await browser?.close();
+    server?.close();
+  }
+}
+main().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

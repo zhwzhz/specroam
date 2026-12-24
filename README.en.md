@@ -1,10 +1,12 @@
+<img src="docs/brand/specroam.svg" width="76" height="76" alt="SpecRoam" />
+
 # SpecRoam (漫测)
 
 **An AI-native testing framework for Web and Android**
 
 Describe the goal. Let AI roam. Replay verified paths as deterministic YAML tests.
 
-[中文](README.md) · [Setup](GUIDE.md) · [Agent guide](AGENT.md) · [Contributing](CONTRIBUTING.md) · [Apache-2.0](LICENSE)
+[Website and interactive demo](https://zhwzhz.github.io/specroam/?lang=en) · [中文](README.md) · [Setup](GUIDE.md) · [Agent guide](AGENT.md) · [Contributing](CONTRIBUTING.md) · [Apache-2.0](LICENSE)
 
 Give the agent a goal such as `Find "蓝牙耳机", verify price equals "299.00"`. It chooses from allowed controls on the current page. The runner reads the price independently and replays the path in a new session. It exports a v2 YAML flow only after both checks pass. Future runs of that flow need no model.
 

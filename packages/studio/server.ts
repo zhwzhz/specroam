@@ -146,6 +146,8 @@ const http = createServer(async (req, res) => {
     if (req.method === 'GET') {
       if (/^\/icons\/[a-z0-9-]+\.svg$/.test(path))
         return send(readFileSync(join('node_modules/lucide-static', path.slice(1))), 200, 'image/svg+xml');
+      if (path === '/specroam.svg')
+        return send(readFileSync(join('docs', 'brand', 'specroam.svg')), 200, 'image/svg+xml');
       if (path === '/')
         return send(
           readFileSync(join(root, 'index.html'), 'utf8').replace('__SESSION__', key),

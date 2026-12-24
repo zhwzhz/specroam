@@ -40,6 +40,8 @@ jobs:
         run: npm test
       - name: Exercise Studio in Edge
         run: npm run test:studio
+      - name: Check the bilingual Pages site in Edge
+        run: npm run test:site
       - name: Build both SDKs
         run: npm run pack:sdk
       - name: Check local links, versions and distributed licenses

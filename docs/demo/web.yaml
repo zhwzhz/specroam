@@ -1,0 +1,30 @@
+version: "2.0"
+caseId: catalog_price
+actors:
+  device:
+    platform: web
+    profile: demo-catalog
+steps:
+  - id: s1
+    actor: device
+    op: click
+    target: id:browse
+  - id: s2
+    actor: device
+    op: fill
+    target: id:keyword
+    value: 蓝牙耳机
+  - id: s3
+    actor: device
+    op: click
+    target: id:find
+  - id: s4
+    actor: device
+    op: click
+    target: id:details
+  - id: s5
+    actor: device
+    op: assert
+    target: id:price
+    match: equals
+    value: "299.00"

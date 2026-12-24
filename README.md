@@ -1,10 +1,12 @@
+<img src="docs/brand/specroam.svg" width="76" height="76" alt="SpecRoam" />
+
 # SpecRoam（漫测）
 
 **面向 Web 与 Android 的 AI 原生跨端测试框架**
 
 描述测试目标，让 AI 探索操作路径。独立回放通过后，将路径导出为可重复执行的 YAML 用例。
 
-[English](README.en.md) · [安装指南](GUIDE.md) · [自主探索](AGENT.md) · [贡献指南](CONTRIBUTING.md) · [Apache-2.0](LICENSE)
+[官网与互动演示](https://zhwzhz.github.io/specroam/) · [English](README.en.md) · [安装指南](GUIDE.md) · [自主探索](AGENT.md) · [贡献指南](CONTRIBUTING.md) · [Apache-2.0](LICENSE)
 
 输入「查找“蓝牙耳机”，打开商品详情，验证价格等于“299.00”」。Agent 观察当前页面，在已授权控件中选择动作。运行器独立读取价格，再用新会话回放。成功后可以把路径保存为普通 2.0 用例，后续回归无需调用模型。
 

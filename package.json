@@ -19,6 +19,7 @@
     "test:agent": "powershell.exe -NoProfile -File scripts/accept.ps1 -Suite agent",
     "test:flow:android": "powershell.exe -NoProfile -File scripts/accept.ps1 -Suite flows",
     "test:manual": "npm run build && node tests/flow-manual.cjs && node tests/flow-manual.cjs --android",
+    "test:site": "node tests/site.cjs",
     "test:studio": "npm run build && node tests/studio-ui.cjs",
     "studio": "npm run build && node dist/packages/studio/server.js",
     "test:live": "powershell.exe -NoProfile -File scripts/live.ps1",
