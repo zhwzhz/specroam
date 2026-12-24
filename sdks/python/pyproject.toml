@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "specroam"
+version = "0.6.0"
+description = "Python client for SpecRoam, a local-first Web and Android test runner"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = ["grpcio>=1.86.1,<2", "protobuf>=7.35.1,<8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

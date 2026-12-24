@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>SpecRoam · Search</title>
+<style>
+body{margin:0;background:#f5f7fc;color:#162648;font:20px system-ui;min-height:145vh}
+main{max-width:680px;margin:90px auto;padding:46px;background:white;border:1px solid #dfe4f0;border-radius:20px}
+b{font-size:15px;letter-spacing:2px;color:#5369ec}h1{font-size:33px}
+input,button{font:inherit;border:1px solid #cdd4e1;padding:14px 18px;border-radius:9px}
+input{width:65%}button{background:#4559dd;color:#fff;border-color:transparent;cursor:pointer}
+#reset{background:#eff2fc;color:#3952c5}aside{background:#f4f7ff;margin:28px 0;padding:18px;display:flex;justify-content:space-between}
+#status{color:#087b63}footer{margin:800px auto 30px;text-align:center}
+</style>
+<main><b>SPECROAM / SANDBOX</b><h1 id="title">Product search</h1>
+<input id="query" aria-label="Search products" placeholder="Search products"><button id="search">Search</button>
+<aside><strong id="result">Ready</strong><span id="status">Idle</span></aside>
+<button id="reset">Reset</button></main><footer id="footer">End</footer>
+<script>
+const get=id=>document.getElementById(id)
+get('search').onclick=()=>{get('result').textContent=get('query').value;get('status').textContent='Done'}
+get('reset').onclick=()=>{get('query').value='';get('result').textContent='Ready';get('status').textContent='Idle'}
+</script></html>

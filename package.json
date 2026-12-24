@@ -1,0 +1,53 @@
+{
+  "name": "specroam",
+  "version": "0.6.0",
+  "license": "Apache-2.0",
+  "bin": {
+    "specroam": "bin/specroam.cjs"
+  },
+  "description": "Local-first AI testing for Web and Android with TypeScript and Python SDKs",
+  "scripts": {
+    "build": "tsc && node scripts/stage.cjs",
+    "test": "npm run build && node --test dist/tests/core.test.js dist/tests/vision.test.js dist/tests/cache.test.js dist/tests/recording.test.js dist/tests/flow.test.js dist/tests/agent.test.js dist/tests/cli.test.js && python -X utf8 scripts/python.py tests/sdk_test.py",
+    "server": "node dist/packages/runtime/server.js",
+    "demo:agent": "npm run build && node bin/specroam.cjs run examples/agent.offline.yaml",
+    "demo:ts": "node dist/examples/checkout.js",
+    "demo:py": "python scripts/python.py examples/checkout.py",
+    "test:android": "node dist/tests/acceptance.js && node scripts/report.cjs",
+    "test:replay:python": "powershell.exe -NoProfile -File scripts/accept.ps1 -Suite replay-python",
+    "test:healing": "powershell.exe -NoProfile -File scripts/live.ps1 -HealingTest",
+    "test:agent": "powershell.exe -NoProfile -File scripts/accept.ps1 -Suite agent",
+    "test:flow:android": "powershell.exe -NoProfile -File scripts/accept.ps1 -Suite flows",
+    "test:manual": "npm run build && node tests/flow-manual.cjs && node tests/flow-manual.cjs --android",
+    "test:studio": "npm run build && node tests/studio-ui.cjs",
+    "studio": "npm run build && node dist/packages/studio/server.js",
+    "test:live": "powershell.exe -NoProfile -File scripts/live.ps1",
+    "test:live:web": "powershell.exe -NoProfile -File scripts/live.ps1 -WebOnly",
+    "test:live:matrix": "node dist/tests/live.js",
+    "test:vision": "node dist/tests/vision-acceptance.js && node scripts/vision-report.cjs",
+    "test:vision:web": "node dist/tests/vision-acceptance.js --web && node scripts/vision-report.cjs --web",
+    "specroam": "node bin/specroam.cjs",
+    "pack:sdk": "npm run build && python -X utf8 scripts/python.py scripts/wheel.py && npm pack ./dist/sdks/typescript --pack-destination build",
+    "build:apk": "python scripts/build-android.py"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "@grpc/grpc-js": "1.14.7",
+    "@grpc/proto-loader": "0.8.1",
+    "ajv": "8.20.0",
+    "lucide-static": "0.468.0",
+    "playwright": "1.66.1",
+    "pngjs": "7.0.0",
+    "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@types/pngjs": "6.0.5",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  }
+}

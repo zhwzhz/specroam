@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "caseId",
+    "actors",
+    "steps"
+  ],
+  "properties": {
+    "version": {
+      "const": "2.0"
+    },
+    "caseId": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$",
+      "not": {
+        "enum": [
+          "constructor",
+          "prototype",
+          "toString",
+          "valueOf",
+          "hasOwnProperty",
+          "inputs"
+        ]
+      }
+    },
+    "inputs": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$",
+        "not": {
+          "enum": [
+            "constructor",
+            "prototype",
+            "toString",
+            "valueOf",
+            "hasOwnProperty",
+            "inputs"
+          ]
+        }
+      },
+      "maxProperties": 32,
+      "additionalProperties": {
+        "type": "string",
+        "maxLength": 1024
+      }
+    },
+    "actors": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 6,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$",
+        "not": {
+          "enum": [
+            "constructor",
+            "prototype",
+            "toString",
+            "valueOf",
+            "hasOwnProperty",
+            "inputs"
+          ]
+        }
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "platform",
+          "profile"
+        ],
+        "properties": {
+          "platform": {
+            "enum": [
+              "web",
+              "android"
+            ]
+          },
+          "profile": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$",
+            "not": {
+              "enum": [
+                "constructor",
+                "prototype",
+                "toString",
+                "valueOf",
+                "hasOwnProperty",
+                "inputs"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 80,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "actor",
+          "op"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$",
+            "not": {
+              "enum": [
+                "constructor",
+                "prototype",
+                "toString",
+                "valueOf",
+                "hasOwnProperty",
+                "inputs"
+              ]
+            }
+          },
+          "actor": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$",
+            "not": {
+              "enum": [
+                "constructor",
+                "prototype",
+                "toString",
+                "valueOf",
+                "hasOwnProperty",
+                "inputs"
+              ]
+            }
+          },
+          "op": {
+            "enum": [
+              "fill",
+              "click",
+              "read",
+              "assert",
+              "wait",
+              "swipe",
+              "screenshot"
+            ]
+          },
+          "target": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "value": {
+            "type": "string",
+            "maxLength": 1024
+          },
+          "match": {
+            "enum": [
+              "equals",
+              "contains",
+              "visible"
+            ]
+          },
+          "timeoutMs": {
+            "type": "integer",
+            "minimum": 200,
+            "maximum": 60000
+          },
+          "after": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$",
+              "not": {
+                "enum": [
+                  "constructor",
+                  "prototype",
+                  "toString",
+                  "valueOf",
+                  "hasOwnProperty",
+                  "inputs"
+                ]
+              }
+            },
+            "uniqueItems": true,
+            "maxItems": 80
+          }
+        }
+      }
+    }
+  }
+}

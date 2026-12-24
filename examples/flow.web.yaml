@@ -1,0 +1,11 @@
+version: "2.0"
+caseId: search_demo
+actors:
+  web: { platform: web, profile: demo }
+steps:
+  - { id: ready, actor: web, op: wait, target: "id:query" }
+  - { id: type, actor: web, op: fill, target: "id:query", value: "蓝牙耳机" }
+  - { id: search, actor: web, op: click, target: "text:Search" }
+  - { id: verify, actor: web, op: assert, target: "id:result", value: "耳机", match: contains }
+  - { id: slide, actor: web, op: swipe, value: up }
+  - { id: proof, actor: web, op: screenshot }

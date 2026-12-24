@@ -1,0 +1,118 @@
+{
+  "actors": {
+    "audit": {
+      "locale": "en-US",
+      "platform": "api",
+      "profile": "audit_readonly"
+    },
+    "buyer": {
+      "locale": "ja-JP",
+      "platform": "android",
+      "profile": "buyer_demo"
+    },
+    "seller": {
+      "locale": "en-US",
+      "platform": "web",
+      "profile": "shop_demo"
+    }
+  },
+  "caseId": "checkout_visibility",
+  "inputs": {
+    "currency": "CNY",
+    "minor": "29900",
+    "sku": "A7",
+    "tenant": "qa_north"
+  },
+  "intentLocale": "zh-CN",
+  "reportLocale": "zh-CN",
+  "steps": [
+    {
+      "actor": "buyer",
+      "after": [],
+      "effect": "navigate",
+      "id": "locate",
+      "intent": "找到指定商品并进入结算预览，停在提交前",
+      "op": "ui.prepare",
+      "reads": [
+        "inputs.sku"
+      ],
+      "timeoutMs": 10000,
+      "verifiesBy": []
+    },
+    {
+      "actor": "buyer",
+      "after": [
+        "locate"
+      ],
+      "effect": "write",
+      "id": "submit",
+      "intent": "确认订单并读取回执编号",
+      "op": "order.submit",
+      "reads": [
+        "inputs.tenant",
+        "inputs.sku",
+        "inputs.minor",
+        "inputs.currency"
+      ],
+      "timeoutMs": 10000,
+      "verifiesBy": [
+        "compare"
+      ]
+    },
+    {
+      "actor": "seller",
+      "after": [
+        "submit"
+      ],
+      "effect": "read",
+      "id": "shop",
+      "intent": "按完整订单号查询商家页面",
+      "op": "ui.order",
+      "reads": [
+        "submit.orderId"
+      ],
+      "timeoutMs": 15000,
+      "verifiesBy": []
+    },
+    {
+      "actor": "audit",
+      "after": [
+        "submit"
+      ],
+      "effect": "read",
+      "id": "ledger",
+      "intent": "从订单接口读取实际明细",
+      "op": "api.order",
+      "reads": [
+        "submit.orderId",
+        "inputs.tenant"
+      ],
+      "timeoutMs": 10000,
+      "verifiesBy": []
+    },
+    {
+      "actor": "audit",
+      "after": [
+        "shop",
+        "ledger"
+      ],
+      "effect": "assert",
+      "id": "compare",
+      "intent": "校验订单、租户、商品、金额、币种及本次操作归属",
+      "op": "assert.order",
+      "reads": [
+        "submit.orderId",
+        "submit.operationId",
+        "shop.order",
+        "ledger.order",
+        "inputs.tenant",
+        "inputs.sku",
+        "inputs.minor",
+        "inputs.currency"
+      ],
+      "timeoutMs": 10000,
+      "verifiesBy": []
+    }
+  ],
+  "version": "1.0"
+}

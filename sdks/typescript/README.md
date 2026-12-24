@@ -1,0 +1,25 @@
+# SpecRoam · TypeScript SDK
+
+`@specroam/sdk` connects TypeScript and Node.js applications to the SpecRoam local runner for Web and Android. Use Node.js 24 or newer. Build the framework with `npm ci` and `npm run build`. Install the SDK from the resulting `dist/sdks/typescript` directory or the archive produced by `npm run pack:sdk`.
+
+Set `SPECROAM_ROOT` to the absolute path of the built framework. This example uses Edge on Windows and the built-in storefront. The rule-based planner needs no model or API key.
+
+```ts
+import { Runner } from '@specroam/sdk';
+
+async function main() {
+  await using runner = await Runner.local();
+  const task = await runner.explore('Find "蓝牙耳机", verify price equals "299.00"', {
+    platform: 'web', planner: 'heuristic',
+  });
+  const { run, report, regressionYaml } = await task.exploration();
+  console.log(run.verdict, report?.actual);
+  if (regressionYaml) console.log(regressionYaml);
+}
+
+main().catch(console.error);
+```
+
+Use `planner: 'qwen'` after installing the optional local model. A successful exploration replays the actions in a new session before exporting the YAML flow. Only run against isolated test systems.
+
+Licensed under Apache-2.0.

@@ -1,0 +1,7 @@
+version: explore/1
+caseId: catalog_price
+platform: web
+profile: demo-catalog
+planner: qwen
+goal: 查找“蓝牙耳机”，打开商品详情，验证价格等于“299.00”
+maxSteps: 8

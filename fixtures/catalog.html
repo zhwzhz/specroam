@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>云屿商店 · 测试目录</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f4f8;color:#18324b;font:19px 'Segoe UI','Microsoft YaHei',sans-serif}
+header{padding:28px 7vw;background:#163555;color:#fff;letter-spacing:1px}small{float:right;opacity:.7}main{margin:70px auto;max-width:720px;background:#fff;border-radius:20px;box-shadow:0 8px 32px #0e395409;padding:42px}
+h1{font-size:30px;margin:0 0 22px}p{color:#587089}input,button{font:inherit;border:none;border-radius:10px;background:#e8f0f8;color:#284c72;padding:13px 22px;margin:5px 10px 5px 0}
+input{border:1px solid #b9cadd;width:53%;background:white}button{cursor:pointer}button:first-of-type{background:#006b61;color:white}button:disabled{opacity:.4}#price{font-size:36px;color:#006b61;font-weight:bold}#buy{background:#e45938}section{border-top:1px solid #d3e1ee;margin-top:22px;padding-top:18px}
+</style>
+<header>云屿商店 <small>SpecRoam · 漫测 · 本地示例</small></header>
+<main></main>
+<script>
+const notice=window.catalogNotice,main=document.querySelector('main')
+function show(title){main.replaceChildren();add('h1','heading',title)}
+function add(tag,id,text,click){const el=document.createElement(tag);el.id=id;el.textContent=text;if(click)el.onclick=click;main.appendChild(el);return el}
+const button=(...args)=>add('button',...args)
+function home(){show('探索商品');add('p','intro','打开商品目录，查找想看的商品。');button('browse','搜索商品',search);button('help','使用帮助',()=>{show('帮助中心');button('back','返回首页',home)})}
+function search(){
+ show('搜索商品')
+ const box=add('input','keyword','');box.placeholder='商品关键词'
+ const submit=button('find','搜索',()=>results(box.value.trim()));submit.disabled=true
+ box.oninput=()=>submit.disabled=!box.value.trim()
+ button('back','返回首页',home)
+}
+function results(q){
+ show('搜索结果')
+ const product=[['蓝牙耳机 A7','299.00'],['机械键盘 K2','459.00']].find(p=>p[0].includes(q))
+ if(product){
+  add('p','product',product[0])
+  button('details','查看商品详情',()=>{
+    if(notice){show('商品信息提示');button('continue','继续查看商品',()=>detail(product));button('back','返回首页',home)}
+    else detail(product)
+  })
+ }else add('p','empty','没有匹配商品')
+ button('again','重新搜索',search)
+}
+function detail([name,price]){
+ show(name);add('p','label','价格 · CNY');add('div','price',price);add('p','stock','有货')
+ button('buy','立即购买',()=>show('不应执行此操作'));button('back','返回首页',home)
+}
+home()
+</script></html>

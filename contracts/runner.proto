@@ -1,0 +1,74 @@
+syntax = "proto3";
+package specroam.v1;
+option java_multiple_files = true;
+option java_package = "dev.specroam.v1";
+
+// Proposed wire protocol. Request metadata supplies tenant and authenticated principal.
+service Runner {
+  rpc Describe(Empty) returns (Manifest);
+  rpc Generate(GenerationRequest) returns (Draft);
+  rpc Validate(Plan) returns (Validation);
+  rpc Start(StartRequest) returns (Run);
+  rpc Get(RunKey) returns (Run);
+  rpc Watch(Cursor) returns (stream Event);
+  rpc Cancel(CancelRequest) returns (Run);
+}
+
+message Empty {}
+message Manifest {
+  repeated string plan_versions = 1;
+  repeated string capabilities = 2;
+  string registry_version = 3;
+  string runner_version = 4;
+}
+message Plan {
+  oneof source {
+    string yaml_utf8 = 1;
+    bytes ir_json_utf8 = 2;
+  }
+  bool record = 3;
+  string replay_revision = 4;
+}
+message GenerationRequest { string text = 1; string platform = 2; string provider = 3; }
+message Draft { string yaml_utf8 = 1; string plan_digest = 2; string provider = 3; }
+message Diagnostic { string code = 1; string path = 2; string message = 3; }
+message Validation {
+  repeated Diagnostic errors = 1;
+  string plan_digest = 2;
+  bytes normalized_ir_json = 3;
+}
+enum Mode { MODE_UNSPECIFIED = 0; EXPLORE = 1; HYBRID = 2; STRICT = 3; }
+message StartRequest {
+  string request_id = 1;
+  Plan plan = 2;
+  Mode mode = 3;
+  string expected_plan_digest = 4;
+  string environment_ref = 5;
+  string baseline_revision = 6;
+  uint32 deadline_ms = 7;
+}
+message RunKey { string run_id = 1; }
+message Run {
+  string run_id = 1;
+  string plan_digest = 2;
+  string state = 3;
+  string verdict = 4;
+  string code = 5;
+  uint64 last_seq = 6;
+}
+message Cursor { string run_id = 1; uint64 after_seq = 2; }
+message CancelRequest { string run_id = 1; string request_id = 2; string reason = 3; }
+message Event {
+  string run_id = 1;
+  uint64 seq = 2;
+  string step_id = 3;
+  string actor_id = 4;
+  uint32 attempt = 5;
+  string kind = 6;
+  string code = 7;
+  int64 unix_ms = 8;
+  repeated string evidence_refs = 9;
+  bytes redacted_payload_json = 10;
+  string operation_id = 11;
+  uint64 lease_epoch = 12;
+}

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="specroam-session" content="__SESSION__" />
+    <title>SpecRoam Studio · 漫测跨端测试工作台</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/flow.css" />
+    <link rel="stylesheet" href="/agent.css" />
+    <script src="/agent.js" defer></script>
+    <script src="/flow.js" defer></script>
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">跳至内容</a>
+    <aside id="sidebar">
+      <div class="brand">
+        <span class="logo"><i class="ic" data-icon="route"></i></span><strong>SpecRoam</strong
+        ><span class="brandtag">STUDIO</span>
+      </div>
+      <div class="project">
+        <i class="ic" data-icon="layers"></i>
+        <div><small>漫测 · 当前项目</small><b>跨端自动化测试</b></div>
+      </div>
+      <div class="navtitle">工作空间</div>
+      <nav id="nav" aria-label="主导航"></nav>
+      <div class="sidebottom">
+        <button data-do="help" class="navitem"><i class="ic" data-icon="circle-help"></i>使用指南</button>
+        <div class="local">
+          <span class="statuslight"></span>
+          <div>本地示例工作区<small>SpecRoam · v0.6.0</small></div>
+        </div>
+      </div>
+    </aside>
+    <div id="body">
+      <header class="topbar">
+        <button class="iconbtn mobile" data-do="menu" aria-label="打开导航">
+          <i class="ic" data-icon="menu"></i>
+        </button>
+        <div class="crumb">
+          <i class="ic" data-icon="panels-top-left"></i>跨端自动化测试<i
+            class="ic"
+            data-icon="chevron-right"
+          ></i
+          ><span id="crumb"></span>
+        </div>
+        <div class="spacer"></div>
+        <div id="environment"></div>
+        <button class="iconbtn" data-do="refresh" aria-label="刷新数据" title="刷新数据">
+          <i class="ic" data-icon="refresh-cw"></i>
+        </button>
+      </header>
+      <main id="main"><p>正在读取本地记录…</p></main>
+    </div>
+    <dialog id="dialog" aria-label="操作面板"></dialog>
+    <div id="toast" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>

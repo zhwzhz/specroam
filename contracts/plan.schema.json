@@ -1,0 +1,203 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Checkout IR v1 — executable design subset",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "caseId",
+    "intentLocale",
+    "reportLocale",
+    "inputs",
+    "actors",
+    "steps"
+  ],
+  "properties": {
+    "vision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled"],
+      "properties": {
+        "enabled": {"type":"boolean"},
+        "strategy": {"enum":["always","fallback"]},
+        "grounding": {"enum":["normalized","qwen"]},
+        "cache": {
+          "type":"object", "required":["enabled"], "additionalProperties":false,
+          "properties":{
+            "enabled":{"type":"boolean"},
+            "ttlMs":{"type":"integer","minimum":1,"maximum":2592000000}
+          }
+        },
+        "provider": {"type":"string","pattern":"^[a-z][a-z0-9-]{0,47}$"},
+        "model": {"type":"string","pattern":"^[A-Za-z0-9._:/-]{1,128}$"},
+        "confidenceThreshold": {"type":"number","minimum":0,"maximum":1},
+        "timeoutMs": {"type":"integer","minimum":100,"maximum":60000}
+      },
+      "if": {"properties":{"enabled":{"const":true}}},
+      "then": {"required":["provider"],"properties":{"provider":{}}}
+    },
+    "version": {
+      "const": "1.0"
+    },
+    "caseId": {
+      "type": "string",
+      "pattern": "^[a-z][a-zA-Z0-9_]{0,47}$"
+    },
+    "intentLocale": {
+      "type": "string",
+      "pattern": "^[a-z]{2}-[A-Z]{2}$"
+    },
+    "reportLocale": {
+      "type": "string",
+      "pattern": "^[a-z]{2}-[A-Z]{2}$"
+    },
+    "inputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenant",
+        "sku",
+        "minor",
+        "currency"
+      ],
+      "properties": {
+        "tenant": {
+          "type": "string",
+          "pattern": "^[a-z][a-zA-Z0-9_]{0,47}$"
+        },
+        "sku": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "minor": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,17})$"
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        }
+      }
+    },
+    "actors": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 8,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-zA-Z0-9_]{0,47}$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "platform",
+          "locale",
+          "profile"
+        ],
+        "properties": {
+          "platform": {
+            "enum": [
+              "android",
+              "web",
+              "api"
+            ]
+          },
+          "locale": {
+            "type": "string",
+            "pattern": "^[a-z]{2}-[A-Z]{2}$"
+          },
+          "profile": {
+            "type": "string",
+            "pattern": "^[a-z][a-zA-Z0-9_]{0,47}$"
+          }
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "actor",
+          "op",
+          "intent",
+          "after",
+          "reads",
+          "timeoutMs",
+          "effect",
+          "verifiesBy"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-zA-Z0-9_]{0,47}$"
+          },
+          "actor": {
+            "type": "string",
+            "pattern": "^[a-z][a-zA-Z0-9_]{0,47}$"
+          },
+          "op": {
+            "enum": [
+              "ui.prepare",
+              "order.submit",
+              "ui.order",
+              "api.order",
+              "assert.order"
+            ]
+          },
+          "intent": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "after": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-zA-Z0-9_]{0,47}$"
+            },
+            "uniqueItems": true,
+            "maxItems": 64
+          },
+          "reads": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-zA-Z0-9_]{0,47}\\.[a-z][a-zA-Z0-9_]{0,47}$"
+            },
+            "uniqueItems": true,
+            "maxItems": 64
+          },
+          "timeoutMs": {
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 120000
+          },
+          "effect": {
+            "enum": [
+              "navigate",
+              "write",
+              "read",
+              "assert"
+            ]
+          },
+          "verifiesBy": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-zA-Z0-9_]{0,47}$"
+            },
+            "uniqueItems": true,
+            "maxItems": 64
+          }
+        }
+      },
+      "minItems": 1,
+      "maxItems": 128
+    }
+  }
+}

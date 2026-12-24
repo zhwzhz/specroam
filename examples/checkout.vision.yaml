@@ -1,0 +1,50 @@
+version: "1.0"
+caseId: checkout_visibility
+intentLocale: zh-CN
+reportLocale: zh-CN
+inputs: {tenant: qa_north, sku: A7, minor: "29900", currency: CNY}
+actors:
+  buyer: {platform: android, locale: ja-JP, profile: buyer_demo}
+  seller: {platform: web, locale: en-US, profile: shop_demo}
+  audit: {platform: api, locale: en-US, profile: audit_readonly}
+steps:
+  - id: locate
+    actor: buyer
+    op: ui.prepare
+    timeoutMs: 45000
+    intent: 找到指定商品并进入结算预览，停在提交前
+    after: []
+    reads: [inputs.sku]
+  - id: submit
+    actor: buyer
+    op: order.submit
+    intent: 确认订单并读取回执编号
+    after: [locate]
+    reads: [inputs.tenant, inputs.sku, inputs.minor, inputs.currency]
+    verifiesBy: [compare]
+  - id: shop
+    actor: seller
+    op: ui.order
+    intent: 按完整订单号查询商家页面
+    after: [submit]
+    reads: [submit.orderId]
+    timeoutMs: 15000
+  - id: ledger
+    actor: audit
+    op: api.order
+    intent: 从订单接口读取实际明细
+    after: [submit]
+    reads: [submit.orderId, inputs.tenant]
+  - id: compare
+    actor: audit
+    op: assert.order
+    intent: 校验订单、租户、商品、金额、币种及本次操作归属
+    after: [shop, ledger]
+    reads: [submit.orderId, submit.operationId, shop.order, ledger.order,
+            inputs.tenant, inputs.sku, inputs.minor, inputs.currency]
+
+vision:
+  enabled: true
+  provider: mock
+  confidenceThreshold: 0.9
+  timeoutMs: 8000
