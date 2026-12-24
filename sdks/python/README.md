@@ -1,9 +1,9 @@
 # SpecRoam · Python SDK
 
-Install the Python 3.11+ client in your test environment.
+Install the [Python client from PyPI](https://pypi.org/project/specroam/) in a Python 3.11+ environment.
 
 ```sh
-python -m pip install https://github.com/zhwzhz/specroam/releases/download/v0.6.0/specroam-0.6.0-py3-none-any.whl
+python -m pip install specroam
 ```
 
 The client connects to the [SpecRoam runner](https://github.com/zhwzhz/specroam). For `Runner.local()`, install Node.js 24 and build that checkout with `npm ci` and `npm run build`. The runner is separate from the Python wheel.

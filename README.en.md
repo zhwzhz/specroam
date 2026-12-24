@@ -38,12 +38,12 @@ After the first build, use the Windows launcher from the repository root.
 
 ### Install an SDK
 
-Run one of these commands in your test project. Both install the client directly from [GitHub Release v0.6.0](https://github.com/zhwzhz/specroam/releases/tag/v0.6.0).
+In your test project, install the Python client from PyPI or the TypeScript client from [GitHub Release v0.6.0](https://github.com/zhwzhz/specroam/releases/tag/v0.6.0).
 
-**[Python 3.11+](sdks/python/README.md)**
+**[Python 3.11+](sdks/python/README.md)** · [PyPI](https://pypi.org/project/specroam/)
 
 ```sh
-python -m pip install https://github.com/zhwzhz/specroam/releases/download/v0.6.0/specroam-0.6.0-py3-none-any.whl
+pip install specroam
 ```
 
 **[TypeScript · Node.js 24+](sdks/typescript/README.md)**

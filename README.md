@@ -38,12 +38,12 @@ npm.cmd run demo:agent
 
 ### 安装 SDK
 
-在自己的项目中选择一条命令。下面的命令直接安装 [GitHub Release v0.6.0](https://github.com/zhwzhz/specroam/releases/tag/v0.6.0) 的客户端。
+在自己的测试项目中，选择从 PyPI 安装 Python 客户端，或从 [GitHub Release v0.6.0](https://github.com/zhwzhz/specroam/releases/tag/v0.6.0) 安装 TypeScript 客户端。
 
-**[Python 3.11+](sdks/python/README.md)**
+**[Python 3.11+](sdks/python/README.md)** · [PyPI](https://pypi.org/project/specroam/)
 
 ```sh
-python -m pip install https://github.com/zhwzhz/specroam/releases/download/v0.6.0/specroam-0.6.0-py3-none-any.whl
+pip install specroam
 ```
 
 **[TypeScript · Node.js 24+](sdks/typescript/README.md)**

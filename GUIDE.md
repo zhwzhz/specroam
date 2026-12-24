@@ -124,7 +124,7 @@ npm.cmd run demo:py -- --web
 用 `Runner.local()` 时，先在 SpecRoam 源码根目录执行 `npm.cmd ci` 和 `npm.cmd run build`，再执行 `$env:SPECROAM_ROOT = (Get-Location).Path`。切到自己的测试项目后，在同一个终端内按需安装 Python 或 TypeScript 客户端。
 
 ```powershell
-python -m pip install https://github.com/zhwzhz/specroam/releases/download/v0.6.0/specroam-0.6.0-py3-none-any.whl
+python -m pip install specroam
 npm.cmd install https://github.com/zhwzhz/specroam/releases/download/v0.6.0/specroam-sdk-0.6.0.tgz
 ```
 

@@ -88,18 +88,15 @@ async function main() {
       assert.equal(await page.isVisible('#install'), name !== 'cli');
       if (name !== 'cli') {
         const cmd = await page.innerText('#install-' + name);
-        const filename = name === 'python' ? 'specroam-0.6.0-py3-none-any.whl' : 'specroam-sdk-0.6.0.tgz';
-        const viaArchive = cmd.endsWith('/' + filename);
-        const viaRegistry =
-          name === 'python' ? 'python -m pip install specroam' : 'npm install @specroam/sdk';
-        assert.equal(
-          cmd,
-          viaArchive
-            ? (name === 'python' ? 'python -m pip' : 'npm') +
-                ' install https://github.com/zhwzhz/specroam/releases/download/v0.6.0/' +
-                filename
-            : viaRegistry,
-        );
+        const usesPython = name === 'python';
+        const release = 'https://github.com/zhwzhz/specroam/releases';
+        const expected = usesPython
+          ? 'pip install specroam'
+          : 'npm install ' + release + '/download/v0.6.0/specroam-sdk-0.6.0.tgz';
+        const source = usesPython ? 'https://pypi.org/project/specroam/' : release + '/tag/v0.6.0';
+        assert.equal(cmd, expected);
+        assert.equal(await page.getAttribute('#install-source', 'href'), source);
+        if (usesPython) assert.ok(await page.isVisible('.reading a[href="' + source + '"]'));
         for (const doc of ['README.md', 'README.en.md']) {
           assert.ok(readFileSync(doc, 'utf8').includes(cmd), doc + ' must match the website');
         }
@@ -123,6 +120,11 @@ async function main() {
     await page.click('nav a[href="#start"]');
     assert.equal(new URL(page.url()).hash, '#start');
     assert.equal(await page.getAttribute('#menu', 'aria-expanded'), 'false');
+    await page.click('[data-sample="python"]');
+    assert.equal(await page.innerText('#install-python'), 'pip install specroam');
+    assert.equal(await page.getAttribute('#install-source', 'href'), 'https://pypi.org/project/specroam/');
+    await page.click('#copy-install');
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), 'pip install specroam');
     for (const language of ['en', 'zh-CN']) {
       if (language === 'zh-CN') {
         await page.click('#lang');
