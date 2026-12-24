@@ -85,6 +85,27 @@ async function main() {
     }
     for (const name of ['cli', 'python', 'ts']) {
       await page.click(`[data-sample="${name}"]`);
+      assert.equal(await page.isVisible('#install'), name !== 'cli');
+      if (name !== 'cli') {
+        const cmd = await page.innerText('#install-' + name);
+        const filename = name === 'python' ? 'specroam-0.6.0-py3-none-any.whl' : 'specroam-sdk-0.6.0.tgz';
+        const viaArchive = cmd.endsWith('/' + filename);
+        const viaRegistry =
+          name === 'python' ? 'python -m pip install specroam' : 'npm install @specroam/sdk';
+        assert.equal(
+          cmd,
+          viaArchive
+            ? (name === 'python' ? 'python -m pip' : 'npm') +
+                ' install https://github.com/zhwzhz/specroam/releases/download/v0.6.0/' +
+                filename
+            : viaRegistry,
+        );
+        for (const doc of ['README.md', 'README.en.md']) {
+          assert.ok(readFileSync(doc, 'utf8').includes(cmd), doc + ' must match the website');
+        }
+        await page.click('#copy-install');
+        assert.equal(await page.evaluate(() => navigator.clipboard.readText()), cmd);
+      }
       await page.click('#copy');
       const code = await page.textContent('#' + name);
       const copied = await page.evaluate(() => navigator.clipboard.readText());

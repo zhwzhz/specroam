@@ -1,6 +1,12 @@
 # SpecRoam · Python SDK
 
-Run Web and Android tests from Python with the SpecRoam local runner. The client requires Python 3.11+ and a built copy of the framework. From the source tree, run `npm ci`, install the dependencies in `requirements-dev.txt` and run `npm run pack:sdk`. Install the resulting wheel from `build/` into the environment of your test project.
+Install the Python 3.11+ client in your test environment.
+
+```sh
+python -m pip install https://github.com/zhwzhz/specroam/releases/download/v0.6.0/specroam-0.6.0-py3-none-any.whl
+```
+
+The client connects to the [SpecRoam runner](https://github.com/zhwzhz/specroam). For `Runner.local()`, install Node.js 24 and build that checkout with `npm ci` and `npm run build`. The runner is separate from the Python wheel.
 
 Set `SPECROAM_ROOT` to the absolute path of the built framework. This example uses Edge on Windows, the bundled storefront and a rule-based planner. It requires no model or API key.
 

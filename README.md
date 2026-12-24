@@ -36,7 +36,25 @@ npm.cmd run demo:agent
 .\specroam.cmd studio
 ```
 
-也可使用 `npm.cmd run specroam -- <命令>`。在本地把项目链接到 npm 后，可使用 `specroam`。Python 包为 [`specroam`](sdks/python/README.md)，TypeScript 包为 [`@specroam/sdk`](sdks/typescript/README.md)。两者共用本地运行器。可从 GitHub Releases 的 `v0.6.0` 下载 SDK 安装包，或按 [安装指南](GUIDE.md) 从源码构建。首次使用仍需在框架源码根目录执行 `npm.cmd ci` 和 `npm.cmd run build`。
+### 安装 SDK
+
+在自己的项目中选择一条命令。下面的命令直接安装 [GitHub Release v0.6.0](https://github.com/zhwzhz/specroam/releases/tag/v0.6.0) 的客户端。
+
+**[Python 3.11+](sdks/python/README.md)**
+
+```sh
+python -m pip install https://github.com/zhwzhz/specroam/releases/download/v0.6.0/specroam-0.6.0-py3-none-any.whl
+```
+
+**[TypeScript · Node.js 24+](sdks/typescript/README.md)**
+
+```sh
+npm install https://github.com/zhwzhz/specroam/releases/download/v0.6.0/specroam-sdk-0.6.0.tgz
+```
+
+在 Windows PowerShell 中可用 `npm.cmd` 代替 `npm`。验证导入可以执行 `python -c "from specroam import Runner"` 或 `node -e "require('@specroam/sdk')"`。
+
+两个 SDK 共用独立的运行器。使用 `Runner.local()` 前，在 SpecRoam 源码根目录执行 `npm.cmd ci` 和 `npm.cmd run build`。在同一个 PowerShell 窗口执行 `$env:SPECROAM_ROOT = (Get-Location).Path`，再切回自己的项目运行测试。上面的首次运行示例已完成构建。详见[安装指南](GUIDE.md)。
 
 ## 使用本地大模型
 

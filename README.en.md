@@ -36,15 +36,25 @@ After the first build, use the Windows launcher from the repository root.
 .\specroam.cmd studio
 ```
 
-You can also use `npm run specroam -- <command>` or link the checkout locally with npm to invoke `specroam`. The Python package is [`specroam`](sdks/python/README.md) and the TypeScript package is [`@specroam/sdk`](sdks/typescript/README.md). Download the SDK archives from the v0.6.0 GitHub release or build them locally with `npm.cmd run pack:sdk`. Both clients use the same local runner. Run `npm.cmd ci` and `npm.cmd run build` in the source tree first. The commands below assume both archives are in `build/`.
+### Install an SDK
 
-```powershell
-$env:SPECROAM_ROOT = (Get-Location).Path
-python -m pip install ./build/specroam-0.6.0-py3-none-any.whl
-npm.cmd install --no-save --package-lock=false ./build/specroam-sdk-0.6.0.tgz
+Run one of these commands in your test project. Both install the client directly from [GitHub Release v0.6.0](https://github.com/zhwzhz/specroam/releases/tag/v0.6.0).
+
+**[Python 3.11+](sdks/python/README.md)**
+
+```sh
+python -m pip install https://github.com/zhwzhz/specroam/releases/download/v0.6.0/specroam-0.6.0-py3-none-any.whl
 ```
 
-Set `SPECROAM_ROOT` to the absolute path to the built source tree when using either SDK from another project. Use `from specroam import Runner` in Python or `import { Runner } from '@specroam/sdk'` in TypeScript.
+**[TypeScript · Node.js 24+](sdks/typescript/README.md)**
+
+```sh
+npm install https://github.com/zhwzhz/specroam/releases/download/v0.6.0/specroam-sdk-0.6.0.tgz
+```
+
+Use `npm.cmd` in Windows PowerShell if needed. Check the import with `python -c "from specroam import Runner"` or `node -e "require('@specroam/sdk')"`.
+
+Both clients use a separate runner. To use `Runner.local()`, run `npm.cmd ci` and `npm.cmd run build` in the SpecRoam checkout, or complete the quick start above. In that directory, run `$env:SPECROAM_ROOT = (Get-Location).Path`, then switch back to your test project in the same PowerShell session. See the [setup guide](GUIDE.md).
 
 ## Use the local model
 

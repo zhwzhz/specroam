@@ -117,22 +117,32 @@ all('[data-sample]').forEach((button) => {
     sample.hidden = false;
     $('#cli-note').hidden = sample.id !== 'cli';
     $('#sdk-note').hidden = sample.id === 'cli';
+    const install = document.getElementById('install-' + sample.id);
+    $('#install').hidden = !install;
+    all('#install code').forEach((el) => (el.hidden = el !== install));
+    if (install) {
+      $('#package-name').textContent = install.dataset.package;
+      $('#install-source').href =
+        install.dataset.source || 'https://github.com/zhwzhz/specroam/releases/tag/v0.6.0';
+    }
     $('#copy-status').textContent = '';
     all('[data-sample]').forEach((el) => el.setAttribute('aria-pressed', String(el === button)));
   };
 });
-$('#copy').onclick = async () => {
+$('#copy').onclick = () => copyText(sample);
+$('#copy-install').onclick = () => copyText($('#install code:not([hidden])'));
+async function copyText(element) {
   clearTimeout(timer);
   try {
-    await navigator.clipboard.writeText(sample.textContent);
+    await navigator.clipboard.writeText(element.textContent);
     $('#copy-status').textContent = local('已复制', 'Copied');
   } catch {
     const range = document.createRange();
-    range.selectNodeContents(sample);
+    range.selectNodeContents(element);
     const selection = window.getSelection();
     selection.removeAllRanges();
     selection.addRange(range);
     $('#copy-status').textContent = local('已选中，请手动复制', 'Selected. Copy manually.');
   }
   timer = setTimeout(() => ($('#copy-status').textContent = ''), 2400);
-};
+}

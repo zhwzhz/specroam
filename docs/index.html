@@ -283,10 +283,25 @@
               ><span data-en="Copy">复制</span>
             </button>
           </div>
+          <div id="install" hidden>
+            <div class="install-bar">
+              <a id="install-source" href="https://github.com/zhwzhz/specroam/releases/tag/v0.6.0">
+                <span data-en="Install">安装</span> · <span id="package-name"></span>
+                <svg class="icon" aria-hidden="true"><use href="images/icons.svg#arrow-up-right"></use></svg>
+              </a>
+              <button id="copy-install">
+                <svg class="icon" aria-hidden="true"><use href="images/icons.svg#copy"></use></svg>
+                <span data-en="Copy command">复制命令</span>
+              </button>
+            </div>
+            <code id="install-python" hidden data-package="Python 3.11+ · specroam">python -m pip install https://github.com/zhwzhz/specroam/releases/download/v0.6.0/specroam-0.6.0-py3-none-any.whl</code>
+            <code id="install-ts" hidden data-package="Node.js 24+ · @specroam/sdk">npm install https://github.com/zhwzhz/specroam/releases/download/v0.6.0/specroam-sdk-0.6.0.tgz</code>
+          </div>
           <pre tabindex="0"><code id="cli">git clone https://github.com/zhwzhz/specroam.git
 cd specroam
 npm.cmd ci
 npm.cmd run demo:agent
+$env:SPECROAM_ROOT = (Get-Location).Path
 .\specroam.cmd studio</code><code id="python" hidden>from specroam import Runner
 
 with Runner.local() as runner:
@@ -314,9 +329,9 @@ main().catch(console.error);</code></pre>
           <p
             id="sdk-note"
             hidden
-            data-en="Install the SDK first. Set SPECROAM_ROOT to the built project root."
+            data-en="Install the client in your project. Runner.local() also needs the runner built in the CLI example. Set SPECROAM_ROOT to that checkout."
           >
-            先安装对应的 SDK，并将 SPECROAM_ROOT 指向完成构建的项目根目录。
+            在自己的项目安装客户端。Runner.local() 还需要 CLI 示例中构建的运行器，请将 SPECROAM_ROOT 指向该源码根目录。
           </p>
           <span role="status" id="copy-status"></span>
         </div>

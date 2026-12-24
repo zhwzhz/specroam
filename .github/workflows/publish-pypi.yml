@@ -1,0 +1,33 @@
+name: Publish Python SDK to PyPI
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: publish-specroam-pypi
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'zhwzhz/specroam' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      # Publish the exact reviewed Release artifact. Do not run project code with OIDC access.
+      - name: Download and verify the v0.6.0 wheel
+        shell: bash
+        run: |
+          set -euo pipefail
+          wheel=specroam-0.6.0-py3-none-any.whl
+          sha256=e4141be78ea3b70e6fac62223db33ba3de6d0b1a38ceb220db16a22e0cd96049
+          mkdir dist
+          curl --fail --silent --show-error --location --retry 3 --proto '=https' \
+            "https://github.com/zhwzhz/specroam/releases/download/v0.6.0/$wheel" -o "dist/$wheel"
+          printf '%s  %s\n' "$sha256" "dist/$wheel" | sha256sum --check --strict
+      - name: Publish through PyPI Trusted Publishing
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3

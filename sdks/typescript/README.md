@@ -1,6 +1,12 @@
 # SpecRoam · TypeScript SDK
 
-`@specroam/sdk` connects TypeScript and Node.js applications to the SpecRoam local runner for Web and Android. Use Node.js 24 or newer. Build the framework with `npm ci` and `npm run build`. Install the SDK from the resulting `dist/sdks/typescript` directory or the archive produced by `npm run pack:sdk`.
+Install the TypeScript client in your Node.js 24+ project.
+
+```sh
+npm install https://github.com/zhwzhz/specroam/releases/download/v0.6.0/specroam-sdk-0.6.0.tgz
+```
+
+The client connects to the [SpecRoam runner](https://github.com/zhwzhz/specroam). For `Runner.local()`, build the runner in that checkout with `npm ci` and `npm run build`. The runner is separate from the SDK.
 
 Set `SPECROAM_ROOT` to the absolute path of the built framework. This example uses Edge on Windows and the built-in storefront. The rule-based planner needs no model or API key.
 
