@@ -1,9 +1,9 @@
 # SpecRoam · TypeScript SDK
 
-Install the TypeScript client in your Node.js 24+ project.
+Install the [TypeScript client from npm](https://www.npmjs.com/package/@specroam/sdk) in your Node.js 24+ project.
 
 ```sh
-npm install https://github.com/zhwzhz/specroam/releases/download/v0.6.0/specroam-sdk-0.6.0.tgz
+npm install @specroam/sdk
 ```
 
 The client connects to the [SpecRoam runner](https://github.com/zhwzhz/specroam). For `Runner.local()`, build the runner in that checkout with `npm ci` and `npm run build`. The runner is separate from the SDK.

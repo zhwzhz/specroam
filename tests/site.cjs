@@ -83,26 +83,26 @@ async function main() {
       await page.keyboard.press('Escape');
       await page.waitForSelector('dialog', { state: 'hidden' });
     }
+    const installers = {
+      python: ['pip install specroam', 'https://pypi.org/project/specroam/'],
+      ts: ['npm install @specroam/sdk', 'https://www.npmjs.com/package/@specroam/sdk'],
+    };
+    async function checkInstaller(name) {
+      const [command, source] = installers[name];
+      assert.equal(await page.innerText('#install-' + name), command);
+      assert.equal(await page.getAttribute('#install-source', 'href'), source);
+      assert.ok(await page.isVisible('.reading a[href="' + source + '"]'));
+      for (const doc of ['README.md', 'README.en.md']) {
+        const text = readFileSync(doc, 'utf8');
+        assert.ok(text.includes(command) && text.includes(source), doc + ' must match the website');
+      }
+      await page.click('#copy-install');
+      assert.equal(await page.evaluate(() => navigator.clipboard.readText()), command);
+    }
     for (const name of ['cli', 'python', 'ts']) {
       await page.click(`[data-sample="${name}"]`);
       assert.equal(await page.isVisible('#install'), name !== 'cli');
-      if (name !== 'cli') {
-        const cmd = await page.innerText('#install-' + name);
-        const usesPython = name === 'python';
-        const release = 'https://github.com/zhwzhz/specroam/releases';
-        const expected = usesPython
-          ? 'pip install specroam'
-          : 'npm install ' + release + '/download/v0.6.0/specroam-sdk-0.6.0.tgz';
-        const source = usesPython ? 'https://pypi.org/project/specroam/' : release + '/tag/v0.6.0';
-        assert.equal(cmd, expected);
-        assert.equal(await page.getAttribute('#install-source', 'href'), source);
-        if (usesPython) assert.ok(await page.isVisible('.reading a[href="' + source + '"]'));
-        for (const doc of ['README.md', 'README.en.md']) {
-          assert.ok(readFileSync(doc, 'utf8').includes(cmd), doc + ' must match the website');
-        }
-        await page.click('#copy-install');
-        assert.equal(await page.evaluate(() => navigator.clipboard.readText()), cmd);
-      }
+      if (name !== 'cli') await checkInstaller(name);
       await page.click('#copy');
       const code = await page.textContent('#' + name);
       const copied = await page.evaluate(() => navigator.clipboard.readText());
@@ -120,11 +120,10 @@ async function main() {
     await page.click('nav a[href="#start"]');
     assert.equal(new URL(page.url()).hash, '#start');
     assert.equal(await page.getAttribute('#menu', 'aria-expanded'), 'false');
-    await page.click('[data-sample="python"]');
-    assert.equal(await page.innerText('#install-python'), 'pip install specroam');
-    assert.equal(await page.getAttribute('#install-source', 'href'), 'https://pypi.org/project/specroam/');
-    await page.click('#copy-install');
-    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), 'pip install specroam');
+    for (const name of Object.keys(installers)) {
+      await page.click(`[data-sample="${name}"]`);
+      await checkInstaller(name);
+    }
     for (const language of ['en', 'zh-CN']) {
       if (language === 'zh-CN') {
         await page.click('#lang');

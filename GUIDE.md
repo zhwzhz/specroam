@@ -125,7 +125,7 @@ npm.cmd run demo:py -- --web
 
 ```powershell
 python -m pip install specroam
-npm.cmd install https://github.com/zhwzhz/specroam/releases/download/v0.6.0/specroam-sdk-0.6.0.tgz
+npm.cmd install @specroam/sdk
 ```
 
 要从源码打包，在源码目录执行以下命令，生成两个带 Apache-2.0 许可证的本地 SDK 安装包。把 `SPECROAM_ROOT` 指向构建好的运行器根目录，Python 和 TypeScript 客户端均使用这个设置。

@@ -38,7 +38,7 @@ npm.cmd run demo:agent
 
 ### 安装 SDK
 
-在自己的测试项目中，选择从 PyPI 安装 Python 客户端，或从 [GitHub Release v0.6.0](https://github.com/zhwzhz/specroam/releases/tag/v0.6.0) 安装 TypeScript 客户端。
+在自己的测试项目中，按语言选择从 PyPI 或 npm 安装客户端。也可以从 [GitHub Release v0.6.0](https://github.com/zhwzhz/specroam/releases/tag/v0.6.0) 下载安装包。
 
 **[Python 3.11+](sdks/python/README.md)** · [PyPI](https://pypi.org/project/specroam/)
 
@@ -46,10 +46,10 @@ npm.cmd run demo:agent
 pip install specroam
 ```
 
-**[TypeScript · Node.js 24+](sdks/typescript/README.md)**
+**[TypeScript · Node.js 24+](sdks/typescript/README.md)** · [npm](https://www.npmjs.com/package/@specroam/sdk)
 
 ```sh
-npm install https://github.com/zhwzhz/specroam/releases/download/v0.6.0/specroam-sdk-0.6.0.tgz
+npm install @specroam/sdk
 ```
 
 在 Windows PowerShell 中可用 `npm.cmd` 代替 `npm`。验证导入可以执行 `python -c "from specroam import Runner"` 或 `node -e "require('@specroam/sdk')"`。

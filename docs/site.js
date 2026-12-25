@@ -122,8 +122,7 @@ all('[data-sample]').forEach((button) => {
     all('#install code').forEach((el) => (el.hidden = el !== install));
     if (install) {
       $('#package-name').textContent = install.dataset.package;
-      $('#install-source').href =
-        install.dataset.source || 'https://github.com/zhwzhz/specroam/releases/tag/v0.6.0';
+      $('#install-source').href = install.dataset.source;
     }
     $('#copy-status').textContent = '';
     all('[data-sample]').forEach((el) => el.setAttribute('aria-pressed', String(el === button)));
