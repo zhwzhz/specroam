@@ -62,8 +62,8 @@ async function main() {
     assert.match(await page.innerText('h1'), /可复现/);
     const version = JSON.parse(readFileSync('package.json', 'utf8')).version;
     assert.ok((await page.getAttribute('.release', 'href')).endsWith('/tag/v' + version));
-    assert.match(await page.innerText('#cli'), /npm install @specroam\/sdk\s+npx specroam demo/);
-    assert.match(await page.innerText('#cli-note'), /python -m specroam demo/);
+    assert.match(await page.innerText('#cli'), /pip install specroam\s+python -m specroam demo/);
+    assert.match(await page.innerText('#cli-note'), /npx specroam demo/);
     assert.doesNotMatch(await page.textContent('#start'), /SPECROAM_ROOT|npm (ci|run build)/);
     await page.click('.secondary');
     for (const platform of ['web', 'android']) {
@@ -94,6 +94,13 @@ async function main() {
     };
     async function checkInstaller(name) {
       const [command, source] = installers[name];
+      assert.equal(await page.isVisible('#ts-archive'), name === 'ts');
+      if (name === 'ts') {
+        const archive = await page.getAttribute('#ts-archive a', 'href');
+        assert.ok(archive.endsWith('/v' + version + '/specroam-sdk-' + version + '.tgz'));
+        for (const doc of ['README.md', 'README.en.md'])
+          assert.ok(readFileSync(doc, 'utf8').includes('npm install ' + archive));
+      }
       assert.equal(await page.innerText('#install-' + name), command);
       assert.equal(await page.getAttribute('#install-source', 'href'), source);
       assert.ok(await page.isVisible('.reading a[href="' + source + '"]'));

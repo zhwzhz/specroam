@@ -30,6 +30,13 @@ npm install @specroam/sdk
 npx specroam demo
 ```
 
+如果 `npm ls @specroam/sdk` 仍显示 0.6.0，可直接从 GitHub 安装同一份 0.7.0 发布包，再运行示例。
+
+```sh
+npm install https://github.com/zhwzhz/specroam/releases/download/v0.7.0/specroam-sdk-0.7.0.tgz
+npx specroam demo
+```
+
 Python 会自动安装 Node.js 运行时。Windows PowerShell 也可以用 `npm.cmd` 和 `npx.cmd`。从 0.6.0 升级请执行 `python -m pip install -U specroam` 或 `npm install @specroam/sdk@latest`，并清除旧的 `SPECROAM_ROOT` 设置。
 
 示例用本地规则查找蓝牙耳机，验证价格为 `299.00`，再打开新会话重跑。看到 `"verdict":"PASS"` 后，在当前项目的 `reports/<runId>/` 中查看截图、`agent.json` 和 `regression.yaml`。复用导出的用例时，执行 `python -m specroam run case.yaml` 或 `npx specroam run case.yaml`，将文件名换成实际路径。

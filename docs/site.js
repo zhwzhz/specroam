@@ -117,6 +117,7 @@ all('[data-sample]').forEach((button) => {
     sample.hidden = false;
     $('#cli-note').hidden = sample.id !== 'cli';
     $('#sdk-note').hidden = sample.id === 'cli';
+    $('#ts-archive').hidden = sample.id !== 'ts';
     const install = document.getElementById('install-' + sample.id);
     $('#install').hidden = !install;
     all('#install code').forEach((el) => (el.hidden = el !== install));

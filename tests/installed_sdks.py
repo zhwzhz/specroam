@@ -90,14 +90,17 @@ def exercise(folder, language, android, registry):
         raise AssertionError(result)
     assert list(reports.glob("*/regression.yaml")), "Missing verified replay in project reports"
     print(language, platform, "SDK + replay PASS 299.00", flush=True)
+    commands = [["demo"]]
     if android:
         shutil.copyfile(ROOT / "examples/flow.cross.yaml", folder / "cross.yaml")
-        args = ["run", "cross.yaml"]
-    else:
-        args = ["demo"]
-    outcome = json.loads(run(*cli, *args, capture=True))
-    assert outcome["verdict"] == "PASS" and (reports / outcome["runId"] / "result.json").exists(), outcome
-    print(language, *args, "PASS", outcome["runId"], flush=True)
+        commands = [["demo", "--android"], ["run", "cross.yaml"]]
+    for args in commands:
+        outcome = json.loads(run(*cli, *args, capture=True))
+        report = reports / outcome["runId"]
+        assert outcome["verdict"] == "PASS" and (report / "result.json").exists(), outcome
+        if args[0] == "demo":
+            assert platform in (report / "regression.yaml").read_text("utf8")
+        print(language, *args, "PASS", outcome["runId"], flush=True)
 
 
 if __name__ == "__main__":

@@ -307,8 +307,8 @@
             <code id="install-python" hidden data-package="Python 3.11+ · specroam" data-source="https://pypi.org/project/specroam/">pip install specroam</code>
             <code id="install-ts" hidden data-package="Node.js 24+ · @specroam/sdk" data-source="https://www.npmjs.com/package/@specroam/sdk">npm install @specroam/sdk</code>
           </div>
-          <pre tabindex="0"><code id="cli">npm install @specroam/sdk
-npx specroam demo</code><code id="python" hidden>from specroam import Runner
+          <pre tabindex="0"><code id="cli">pip install specroam
+python -m specroam demo</code><code id="python" hidden>from specroam import Runner
 
 with Runner.local() as runner:
     task = runner.explore(
@@ -329,8 +329,8 @@ async function main() {
 }
 
 main().catch(console.error);</code></pre>
-          <p id="cli-note" data-en="Prefer Python? Run pip install specroam, then python -m specroam demo. Look for PASS and open reports/ in your project.">
-            使用 Python 时，先运行 pip install specroam，再运行 python -m specroam demo。看到 PASS 后，在当前项目的 reports/ 里查看结果。
+          <p id="cli-note" data-en="Look for PASS and open reports/ in your project. With @specroam/sdk 0.7.0 or newer, run npx specroam demo.">
+            看到 PASS 后，在当前项目的 reports/ 里查看结果。安装 @specroam/sdk 0.7.0 或更高版本后，也可运行 npx specroam demo。
           </p>
           <p
             id="sdk-note"
@@ -338,6 +338,10 @@ main().catch(console.error);</code></pre>
             data-en="Install in your project and run the sample with Edge. For Android, prepare a dedicated emulator and local Appium, then change web to android."
           >
             在自己的项目里安装 SDK，使用 Edge 运行示例。准备好专用模拟器和本地 Appium 后，将 web 改为 android 即可切换平台。
+          </p>
+          <p id="ts-archive" hidden>
+            <a href="https://github.com/zhwzhz/specroam/releases/download/v0.7.0/specroam-sdk-0.7.0.tgz"
+              data-en="Still getting 0.6.0? Download the 0.7.0 npm archive from GitHub.">仍是 0.6.0？从 GitHub 下载 0.7.0 的 npm 安装包</a>
           </p>
           <span role="status" id="copy-status"></span>
         </div>

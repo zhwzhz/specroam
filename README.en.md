@@ -30,6 +30,13 @@ npm install @specroam/sdk
 npx specroam demo
 ```
 
+If `npm ls @specroam/sdk` still shows 0.6.0, install the 0.7.0 release archive directly from GitHub before running the demo.
+
+```sh
+npm install https://github.com/zhwzhz/specroam/releases/download/v0.7.0/specroam-sdk-0.7.0.tgz
+npx specroam demo
+```
+
 pip installs Node.js automatically. On Windows PowerShell you can use `npm.cmd` and `npx.cmd`. To upgrade from 0.6.0, run `python -m pip install -U specroam` or `npm install @specroam/sdk@latest` and remove any old `SPECROAM_ROOT` override.
 
 The demo uses local rules to find the earbuds, check the price of `299.00` and replay the steps in a new session. Look for `"verdict":"PASS"` and inspect `reports/<runId>/` in your project for screenshots, `agent.json` and `regression.yaml`. Run a saved flow with `python -m specroam run case.yaml` or `npx specroam run case.yaml`.
