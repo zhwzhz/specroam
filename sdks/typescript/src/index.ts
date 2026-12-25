@@ -1,6 +1,6 @@
 import { spawn, ChildProcess } from 'node:child_process';
 import { once } from 'node:events';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { createInterface } from 'node:readline';
@@ -54,9 +54,14 @@ export class Runner {
   static connect(endpoint: string, token: string) {
     return new Runner(endpoint, token);
   }
-  static async local(root = process.env.SPECROAM_ROOT ?? process.cwd(), env: NodeJS.ProcessEnv = process.env) {
-    const child = spawn(process.execPath, [resolve(root, 'dist/packages/runtime/server.js'), '--child'], {
-      cwd: root,
+  static async local(root?: string, env: NodeJS.ProcessEnv = process.env) {
+    // The npm tarball preserves the same dist/ layout as a developer build.
+    const override = root || env.SPECROAM_ROOT;
+    const home = override ? resolve(override) : resolve(__dirname, '../../../..');
+    const entry = resolve(home, 'dist/packages/runtime/server.js');
+    if (!existsSync(entry)) throw new Error('SpecRoam Runner missing at ' + entry);
+    const child = spawn(process.execPath, [entry, '--child'], {
+      cwd: override ? home : process.cwd(),
       env,
       stdio: ['pipe', 'pipe', 'inherit'],
       windowsHide: true,
@@ -64,7 +69,7 @@ export class Runner {
     const lines = createInterface({ input: child.stdout });
     try {
       const line = await lines[Symbol.asyncIterator]().next();
-      if (line.done) throw new Error('Runner failed to start. Run npm run build first.');
+      if (line.done) throw new Error('Runner failed to start. Check Node.js 24+ and the error above.');
       const { endpoint, token } = JSON.parse(line.value);
       return new Runner(endpoint, token, child);
     } catch (e) {
@@ -101,7 +106,7 @@ export class Runner {
     return this.call<Draft>('generate', { text, platform, provider }, 240000);
   }
   explore(goal: string, options: Exploration = {}, run: Pick<Options, 'requestId' | 'deadlineMs'> = {}) {
-    const spec = { ...options, version: 'explore/1', goal };
+    const spec = { ...options, planner: options.planner ?? 'heuristic', version: 'explore/1', goal };
     return this.submit({ irJsonUtf8: Buffer.from(JSON.stringify(spec)) }, run);
   }
   validate(source: Source) {

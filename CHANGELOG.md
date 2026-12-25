@@ -1,5 +1,13 @@
 # 版本记录
 
+## 0.7.0 · 安装 SDK 后直接运行
+
+- 两个 SDK 内置编译好的 Runner、协议、校验规则、Web 页面和 Android 示例 APK。Python 自动安装 Node.js 24 运行时。
+- 运行 `python -m specroam demo` 或 `npx specroam demo` 验证 Web 价格断言和回放。准备专用模拟器和本机 Appium 后可加 `--android`。
+- `Runner.local()` 默认在调用方项目生成报告。显式传入源码根目录和 `SPECROAM_ROOT` 仍可覆盖内置 Runner，升级时注意清除旧设置。
+- SDK 的 `explore()` 默认策略从 Qwen 改为本地规则。需要原行为时请显式选择 `qwen` 并使用已配置模型的源码运行器。YAML 计划解析保持不变。
+- 新增独立安装验收，覆盖 Python、TypeScript、Web、Android 和跨端变量传递。
+
 ## 0.6.0 · SpecRoam（漫测）首次公开发行
 
 - 项目统一使用 `specroam` CLI、`specroam` Python 包、`@specroam/sdk` TypeScript 包和 `SPECROAM_` 环境变量前缀。gRPC 服务使用 `specroam.v1`，请同步更新客户端和运行器。早期本地版本的环境变量和 SDK 导入路径需手动迁移。

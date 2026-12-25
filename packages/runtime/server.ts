@@ -249,7 +249,7 @@ function unary<A, B>(fn: (arg: A) => B) {
 }
 server.addService(Remote.service, {
   describe: unary(() => ({
-    runnerVersion: '0.6.0',
+    runnerVersion: require('../../../package.json').version,
     registryVersion: 'fixture-v1',
     planVersions: ['1.0', '2.0', 'explore/1'],
     capabilities: [

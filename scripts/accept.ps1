@@ -2,7 +2,7 @@
 param(
     [string]$Sdk = $env:ANDROID_HOME,
     [ValidateRange(5554,5682)][int]$Port = 5574,
-    [ValidateSet('baseline','vision','all','custom','live','healing','studio','replay-python','flows','agent')][string]$Suite = 'baseline',
+    [ValidateSet('baseline','vision','all','custom','live','healing','studio','replay-python','flows','agent','sdk')][string]$Suite = 'baseline',
     [string]$Plan
 )
 $ErrorActionPreference = 'Stop'
@@ -58,8 +58,10 @@ function Invoke-ProjectTask([string]$Task) {
     if ($LASTEXITCODE -ne 0) { throw "npm run $Task failed" }
 }
 
-Invoke-ProjectTask 'build'
-Invoke-ProjectTask 'build:apk'
+if ($Suite -ne 'sdk') {
+    Invoke-ProjectTask 'build'
+    Invoke-ProjectTask 'build:apk'
+}
 if ((adb.exe devices) -match "^$env:SPECROAM_SERIAL\s") { throw "Port $Port already in use. Use -Port with a free even port." }
 $listener = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback,0)
 $listener.Start()
@@ -86,6 +88,10 @@ try {
         try { $ready = (Invoke-RestMethod "$env:SPECROAM_APPIUM/status" -TimeoutSec 3).value.ready } catch { $ready = $false }
     } until ($ready -or (Get-Date) -gt $limit)
     if (!$ready -or !(Test-ProjectDevice)) { throw 'SpecRoam28 or Appium not ready. See .local/*.log and .local/*.err' }
+    if ($Suite -eq 'sdk') {
+        python -X utf8 tests/installed_sdks.py --android
+        if ($LASTEXITCODE -ne 0) { throw 'Installed SDK acceptance failed' }
+    }
     if ($Suite -in 'baseline','all') { Invoke-ProjectTask 'test:android' }
     if ($Suite -in 'vision','all') { Invoke-ProjectTask 'test:vision' }
     if ($Suite -eq 'agent') {

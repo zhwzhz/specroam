@@ -1,6 +1,6 @@
 {
   "name": "specroam",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "license": "Apache-2.0",
   "bin": {
     "specroam": "bin/specroam.cjs"
@@ -28,7 +28,9 @@
     "test:vision": "node dist/tests/vision-acceptance.js && node scripts/vision-report.cjs",
     "test:vision:web": "node dist/tests/vision-acceptance.js --web && node scripts/vision-report.cjs --web",
     "specroam": "node bin/specroam.cjs",
-    "pack:sdk": "npm run build && python -X utf8 scripts/python.py scripts/wheel.py && npm pack ./dist/sdks/typescript --pack-destination build",
+    "pack:sdk": "npm run build && npm run build:apk && python -X utf8 scripts/python.py scripts/pack-sdks.py",
+    "test:sdk": "python -X utf8 tests/installed_sdks.py",
+    "test:sdk:android": "powershell.exe -NoProfile -File scripts/accept.ps1 -Suite sdk",
     "build:apk": "python scripts/build-android.py"
   },
   "type": "commonjs",

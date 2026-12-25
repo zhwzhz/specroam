@@ -19,15 +19,15 @@ jobs:
       id-token: write
     steps:
       # Publish the exact reviewed Release artifact. Do not run project code with OIDC access.
-      - name: Download and verify the v0.6.0 wheel
+      - name: Download and verify the v0.7.0 wheel
         shell: bash
         run: |
           set -euo pipefail
-          wheel=specroam-0.6.0-py3-none-any.whl
-          sha256=e4141be78ea3b70e6fac62223db33ba3de6d0b1a38ceb220db16a22e0cd96049
+          wheel=specroam-0.7.0-py3-none-any.whl
+          sha256=a28e534ed8907a69a0c51aa284da61d1adeb618a481c2f0753b85a78a5eae9a4
           mkdir dist
           curl --fail --silent --show-error --location --retry 3 --proto '=https' \
-            "https://github.com/zhwzhz/specroam/releases/download/v0.6.0/$wheel" -o "dist/$wheel"
+            "https://github.com/zhwzhz/specroam/releases/download/v0.7.0/$wheel" -o "dist/$wheel"
           printf '%s  %s\n' "$sha256" "dist/$wheel" | sha256sum --check --strict
       - name: Publish through PyPI Trusted Publishing
         uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3

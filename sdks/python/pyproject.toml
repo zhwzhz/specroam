@@ -4,13 +4,27 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "specroam"
-version = "0.6.0"
-description = "Python client for SpecRoam, a local-first Web and Android test runner"
+version = "0.7.0"
+description = "SpecRoam Python SDK with a built-in local Web and Android test runner"
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 requires-python = ">=3.11"
-dependencies = ["grpcio>=1.86.1,<2", "protobuf>=7.35.1,<8"]
+dependencies = ["grpcio>=1.86.1,<2", "protobuf>=7.35.1,<8", "nodejs-wheel-binaries>=24.15,<25"]
+
+[project.urls]
+Homepage = "https://zhwzhz.github.io/specroam/"
+Repository = "https://github.com/zhwzhz/specroam"
+
+[project.scripts]
+specroam = "specroam.__main__:main"
+
+[tool.setuptools]
+include-package-data = false
 
 [tool.setuptools.packages.find]
 where = ["src"]
+namespaces = false
+
+[tool.setuptools.package-data]
+specroam = ["_runner/**/*"]

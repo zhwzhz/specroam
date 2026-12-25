@@ -6,7 +6,13 @@ import subprocess
 import tempfile
 
 root = Path(__file__).resolve().parents[1]
-sdk = Path(os.environ["ANDROID_HOME"])
+sdk_file = root / ".local/android-sdk.txt"
+sdk_path = os.environ.get("ANDROID_HOME") or os.environ.get("ANDROID_SDK_ROOT")
+if not sdk_path and sdk_file.exists():
+    sdk_path = sdk_file.read_text(encoding="utf-8-sig").strip()
+if not sdk_path:
+    raise SystemExit("Set ANDROID_HOME to the Android SDK with platform 34 and build-tools 34.0.0.")
+sdk = Path(sdk_path)
 tools = sdk / "build-tools" / "34.0.0"
 jar = sdk / "platforms" / "android-34" / "android.jar"
 src = root / "fixtures" / "android"

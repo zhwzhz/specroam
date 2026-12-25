@@ -42,7 +42,16 @@ jobs:
         run: npm run test:studio
       - name: Check the bilingual Pages site in Edge
         run: npm run test:site
+      - name: Prepare the Android fixture toolchain
+        shell: pwsh
+        run: |
+          if (!(Test-Path "$env:ANDROID_HOME/platforms/android-34/android.jar") -or
+              !(Test-Path "$env:ANDROID_HOME/build-tools/34.0.0/aapt2.exe")) {
+            & "$env:ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager.bat" "platforms;android-34" "build-tools;34.0.0"
+          }
       - name: Build both SDKs
         run: npm run pack:sdk
       - name: Check local links, versions and distributed licenses
         run: python -X utf8 scripts/check-release.py
+      - name: Install the wheel and npm tarball in independent Web projects
+        run: npm run test:sdk

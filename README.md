@@ -12,7 +12,31 @@
 
 ![SpecRoam Studio 的自主探索页，展示蓝牙耳机的查找路径、价格断言和回放结果](docs/images/studio.png)
 
-## 首次运行
+## 安装后跑第一个测试
+
+在装有 Edge 的 Windows 电脑上，打开自己的项目目录，选择下面一种方式。两个 SDK 都内置了 Runner 和示例应用，无需克隆仓库、手动构建或设置环境变量。
+
+**[Python 3.11+](sdks/python/README.md)** · [PyPI](https://pypi.org/project/specroam/)
+
+```sh
+pip install specroam
+python -m specroam demo
+```
+
+**[TypeScript · Node.js 24+](sdks/typescript/README.md)** · [npm](https://www.npmjs.com/package/@specroam/sdk)
+
+```sh
+npm install @specroam/sdk
+npx specroam demo
+```
+
+Python 会自动安装 Node.js 运行时。Windows PowerShell 也可以用 `npm.cmd` 和 `npx.cmd`。从 0.6.0 升级请执行 `python -m pip install -U specroam` 或 `npm install @specroam/sdk@latest`，并清除旧的 `SPECROAM_ROOT` 设置。
+
+示例用本地规则查找蓝牙耳机，验证价格为 `299.00`，再打开新会话重跑。看到 `"verdict":"PASS"` 后，在当前项目的 `reports/<runId>/` 中查看截图、`agent.json` 和 `regression.yaml`。复用导出的用例时，执行 `python -m specroam run case.yaml` 或 `npx specroam run case.yaml`，将文件名换成实际路径。
+
+**Android** 需要专用模拟器、adb 和带 UiAutomator2 的本地 Appium。[配置好设备](GUIDE.md#android-环境)后，在上述 `demo` 命令末尾加 `--android`。SDK 已附测试 APK。两个安装包也可从 [GitHub Release v0.7.0](https://github.com/zhwzhz/specroam/releases/tag/v0.7.0) 下载。
+
+## 从源码启动工作台
 
 在 Windows 上安装 Node.js 24 和 Microsoft Edge。在仓库根目录打开 PowerShell，运行以下命令。该示例使用本地规则选择动作，只访问内置商品页面，无需 Python、Android、模型或 API 密钥。
 
@@ -35,26 +59,6 @@ npm.cmd run demo:agent
 .\specroam.cmd run examples/agent.offline.yaml
 .\specroam.cmd studio
 ```
-
-### 安装 SDK
-
-在自己的测试项目中，按语言选择从 PyPI 或 npm 安装客户端。也可以从 [GitHub Release v0.6.0](https://github.com/zhwzhz/specroam/releases/tag/v0.6.0) 下载安装包。
-
-**[Python 3.11+](sdks/python/README.md)** · [PyPI](https://pypi.org/project/specroam/)
-
-```sh
-pip install specroam
-```
-
-**[TypeScript · Node.js 24+](sdks/typescript/README.md)** · [npm](https://www.npmjs.com/package/@specroam/sdk)
-
-```sh
-npm install @specroam/sdk
-```
-
-在 Windows PowerShell 中可用 `npm.cmd` 代替 `npm`。验证导入可以执行 `python -c "from specroam import Runner"` 或 `node -e "require('@specroam/sdk')"`。
-
-两个 SDK 共用独立的运行器。使用 `Runner.local()` 前，在 SpecRoam 源码根目录执行 `npm.cmd ci` 和 `npm.cmd run build`。在同一个 PowerShell 窗口执行 `$env:SPECROAM_ROOT = (Get-Location).Path`，再切回自己的项目运行测试。上面的首次运行示例已完成构建。详见[安装指南](GUIDE.md)。
 
 ## 使用本地大模型
 

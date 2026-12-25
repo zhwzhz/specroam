@@ -1,6 +1,5 @@
 """Python SDK for the SpecRoam gRPC runner."""
 import json
-import os
 from pathlib import Path
 import re
 import subprocess
@@ -8,6 +7,7 @@ from uuid import uuid4
 import grpc
 from . import runner_pb2 as pb
 from .runner_pb2_grpc import RunnerStub
+from ._runtime import command
 
 
 class Runner:
@@ -21,18 +21,22 @@ class Runner:
 
     @classmethod
     def local(cls, root=None):
-        root = Path(root or os.environ.get("SPECROAM_ROOT", ".")).resolve()
-        proc = subprocess.Popen(["node", str(root / "dist/packages/runtime/server.js"), "--child"],
-                                cwd=root, stdout=subprocess.PIPE, stdin=subprocess.PIPE, text=True,
+        args, cwd = command("runtime/server.js", root)
+        proc = subprocess.Popen([*args, "--child"],
+                                cwd=cwd, stdout=subprocess.PIPE, stdin=subprocess.PIPE, text=True,
                                 encoding="utf-8", creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         try:
-            config = json.loads(proc.stdout.readline())
+            line = proc.stdout.readline()
+            if not line:
+                raise RuntimeError("SpecRoam Runner failed to start. Check the error above.")
+            config = json.loads(line)
             runner = cls(**config)
             runner.child = proc
             return runner
         except Exception:
             proc.stdin.close()
             proc.wait(timeout=10)
+            proc.stdout.close()
             raise
 
     def describe(self):
@@ -44,7 +48,7 @@ class Runner:
         request = pb.GenerationRequest(text=text, platform=platform, provider=provider)
         return self.stub.Generate(request, metadata=self.auth, timeout=240)
 
-    def explore(self, goal, *, platform="web", profile="demo-catalog", planner="qwen", max_steps=10,
+    def explore(self, goal, *, platform="web", profile="demo-catalog", planner="heuristic", max_steps=10,
                 input_value=None, expect=None, request_id=None, deadline_ms=240000, case_id="exploration"):
         spec = dict(version="explore/1", caseId=case_id, goal=goal, platform=platform,
                     profile=profile, planner=planner, maxSteps=max_steps)

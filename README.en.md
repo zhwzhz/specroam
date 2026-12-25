@@ -12,7 +12,31 @@ Give the agent a goal such as `Find "蓝牙耳机", verify price equals "299.00"
 
 ![Studio showing four actions, the price assertion and a verified replay](docs/images/studio.png)
 
-## Try it on Windows
+## Install an SDK and run your first test
+
+Open a project folder on Windows with Microsoft Edge and choose one option. Both SDKs include the compiled Runner and demo fixtures. You can start in an empty folder without cloning the repository, building the Runner or setting environment variables.
+
+**[Python 3.11+](sdks/python/README.md)** · [PyPI](https://pypi.org/project/specroam/)
+
+```sh
+pip install specroam
+python -m specroam demo
+```
+
+**[TypeScript · Node.js 24+](sdks/typescript/README.md)** · [npm](https://www.npmjs.com/package/@specroam/sdk)
+
+```sh
+npm install @specroam/sdk
+npx specroam demo
+```
+
+pip installs Node.js automatically. On Windows PowerShell you can use `npm.cmd` and `npx.cmd`. To upgrade from 0.6.0, run `python -m pip install -U specroam` or `npm install @specroam/sdk@latest` and remove any old `SPECROAM_ROOT` override.
+
+The demo uses local rules to find the earbuds, check the price of `299.00` and replay the steps in a new session. Look for `"verdict":"PASS"` and inspect `reports/<runId>/` in your project for screenshots, `agent.json` and `regression.yaml`. Run a saved flow with `python -m specroam run case.yaml` or `npx specroam run case.yaml`.
+
+**Android** requires a dedicated emulator, adb and local Appium with UiAutomator2. Set `SPECROAM_SERIAL` to the emulator ID and append `--android` to the demo command. The SDK includes the fixture APK. Both archives are also available in [GitHub Release v0.7.0](https://github.com/zhwzhz/specroam/releases/tag/v0.7.0).
+
+## Run Studio from source
 
 Install Node.js 24 and Microsoft Edge. From the repository root in PowerShell, run the following commands.
 
@@ -35,26 +59,6 @@ After the first build, use the Windows launcher from the repository root.
 .\specroam.cmd run examples/agent.offline.yaml
 .\specroam.cmd studio
 ```
-
-### Install an SDK
-
-In your test project, install the Python client from PyPI or the TypeScript client from npm. Both archives are also available in [GitHub Release v0.6.0](https://github.com/zhwzhz/specroam/releases/tag/v0.6.0).
-
-**[Python 3.11+](sdks/python/README.md)** · [PyPI](https://pypi.org/project/specroam/)
-
-```sh
-pip install specroam
-```
-
-**[TypeScript · Node.js 24+](sdks/typescript/README.md)** · [npm](https://www.npmjs.com/package/@specroam/sdk)
-
-```sh
-npm install @specroam/sdk
-```
-
-Use `npm.cmd` in Windows PowerShell if needed. Check the import with `python -c "from specroam import Runner"` or `node -e "require('@specroam/sdk')"`.
-
-Both clients use a separate runner. To use `Runner.local()`, run `npm.cmd ci` and `npm.cmd run build` in the SpecRoam checkout, or complete the quick start above. In that directory, run `$env:SPECROAM_ROOT = (Get-Location).Path`, then switch back to your test project in the same PowerShell session. See the [setup guide](GUIDE.md).
 
 ## Use the local model
 

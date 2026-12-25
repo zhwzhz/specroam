@@ -59,8 +59,8 @@
     <main id="main">
       <section class="wrap hero">
         <div class="intro">
-          <a class="release" href="https://github.com/zhwzhz/specroam/releases/tag/v0.6.0"
-            ><i></i>v0.6.0 <span data-en="is out">已发布</span
+          <a class="release" href="https://github.com/zhwzhz/specroam/releases/tag/v0.7.0"
+            ><i></i>v0.7.0 <span data-en="is out">已发布</span
             ><svg class="icon" aria-hidden="true"><use href="images/icons.svg#arrow-up-right"></use></svg
           ></a>
           <h1>
@@ -253,10 +253,10 @@
           </div>
           <h2 data-en="Run your first test">跑通第一个测试</h2>
           <p
-            data-en="Start with Git, Node.js 24 and Edge on Windows. Run the PowerShell commands to try the local storefront. The demo uses rules and needs no model or API key."
+            data-en="Choose Python 3.11+ or Node.js 24+ on Windows with Edge. Both SDKs include the Runner. The demo checks a price and replays the test without a model or API key."
           >
-            在 Windows 上准备好 Git、Node.js 24 和 Edge。在 PowerShell
-            里运行示例，用本地规则测试内置商品页，无需模型或 API 密钥。
+            在装有 Edge 的 Windows 电脑上，选择 Python 3.11+ 或 Node.js 24+。两个 SDK 都已内置运行器。
+            示例会查找商品、核对价格并独立回放，无需模型或 API 密钥。
           </p>
           <div class="reading">
             <a href="https://pypi.org/project/specroam/">
@@ -274,9 +274,9 @@
               ><span data-en="Setup and SDKs (中文)">安装与 SDK 指南</span
               ><svg class="icon" aria-hidden="true"><use href="images/icons.svg#arrow-up-right"></use></svg
             ></a>
-            <a href="https://github.com/zhwzhz/specroam/releases/tag/v0.6.0"
+            <a href="https://github.com/zhwzhz/specroam/releases/tag/v0.7.0"
               ><svg class="icon" aria-hidden="true"><use href="images/icons.svg#package"></use></svg
-              ><span data-en="Download v0.6.0">下载 v0.6.0</span
+              ><span data-en="Download v0.7.0">下载 v0.7.0</span
               ><svg class="icon" aria-hidden="true"><use href="images/icons.svg#arrow-up-right"></use></svg
             ></a>
           </div>
@@ -295,7 +295,7 @@
           </div>
           <div id="install" hidden>
             <div class="install-bar">
-              <a id="install-source" href="https://github.com/zhwzhz/specroam/releases/tag/v0.6.0">
+              <a id="install-source" href="https://github.com/zhwzhz/specroam/releases/tag/v0.7.0">
                 <span data-en="Install">安装</span> · <span id="package-name"></span>
                 <svg class="icon" aria-hidden="true"><use href="images/icons.svg#arrow-up-right"></use></svg>
               </a>
@@ -307,12 +307,8 @@
             <code id="install-python" hidden data-package="Python 3.11+ · specroam" data-source="https://pypi.org/project/specroam/">pip install specroam</code>
             <code id="install-ts" hidden data-package="Node.js 24+ · @specroam/sdk" data-source="https://www.npmjs.com/package/@specroam/sdk">npm install @specroam/sdk</code>
           </div>
-          <pre tabindex="0"><code id="cli">git clone https://github.com/zhwzhz/specroam.git
-cd specroam
-npm.cmd ci
-npm.cmd run demo:agent
-$env:SPECROAM_ROOT = (Get-Location).Path
-.\specroam.cmd studio</code><code id="python" hidden>from specroam import Runner
+          <pre tabindex="0"><code id="cli">npm install @specroam/sdk
+npx specroam demo</code><code id="python" hidden>from specroam import Runner
 
 with Runner.local() as runner:
     task = runner.explore(
@@ -333,15 +329,15 @@ async function main() {
 }
 
 main().catch(console.error);</code></pre>
-          <p id="cli-note" data-en="Look for PASS, then open 127.0.0.1:4816/#agent in your browser.">
-            看到 PASS 并启动工作台后，访问 127.0.0.1:4816/#agent。
+          <p id="cli-note" data-en="Prefer Python? Run pip install specroam, then python -m specroam demo. Look for PASS and open reports/ in your project.">
+            使用 Python 时，先运行 pip install specroam，再运行 python -m specroam demo。看到 PASS 后，在当前项目的 reports/ 里查看结果。
           </p>
           <p
             id="sdk-note"
             hidden
-            data-en="Install the client in your project. Runner.local() also needs the runner built in the CLI example. Set SPECROAM_ROOT to that checkout."
+            data-en="Install in your project and run the sample with Edge. For Android, prepare a dedicated emulator and local Appium, then change web to android."
           >
-            在自己的项目安装客户端。Runner.local() 还需要 CLI 示例中构建的运行器，请将 SPECROAM_ROOT 指向该源码根目录。
+            在自己的项目里安装 SDK，使用 Edge 运行示例。准备好专用模拟器和本地 Appium 后，将 web 改为 android 即可切换平台。
           </p>
           <span role="status" id="copy-status"></span>
         </div>

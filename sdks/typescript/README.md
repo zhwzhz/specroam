@@ -4,11 +4,12 @@ Install the [TypeScript client from npm](https://www.npmjs.com/package/@specroam
 
 ```sh
 npm install @specroam/sdk
+npx specroam demo
 ```
 
-The client connects to the [SpecRoam runner](https://github.com/zhwzhz/specroam). For `Runner.local()`, build the runner in that checkout with `npm ci` and `npm run build`. The runner is separate from the SDK.
+The package includes the compiled Runner and demo fixtures. You can run the demo in an empty folder with Microsoft Edge on Windows. No checkout, build, model or API key is needed.
 
-Set `SPECROAM_ROOT` to the absolute path of the built framework. This example uses Edge on Windows and the built-in storefront. The rule-based planner needs no model or API key.
+`Runner.local()` starts the bundled Runner. The demo checks the price and replays the steps in a new session. Look for `PASS` and `reports/<runId>/regression.yaml` in your project.
 
 ```ts
 import { Runner } from '@specroam/sdk';
@@ -16,7 +17,7 @@ import { Runner } from '@specroam/sdk';
 async function main() {
   await using runner = await Runner.local();
   const task = await runner.explore('Find "蓝牙耳机", verify price equals "299.00"', {
-    platform: 'web', planner: 'heuristic',
+    platform: 'web',
   });
   const { run, report, regressionYaml } = await task.exploration();
   console.log(run.verdict, report?.actual);
@@ -26,6 +27,8 @@ async function main() {
 main().catch(console.error);
 ```
 
-Use `planner: 'qwen'` after installing the optional local model. A successful exploration replays the actions in a new session before exporting the YAML flow. Only run against isolated test systems.
+Run a saved flow with `npx specroam run case.yaml`. For Android, start a dedicated test emulator and local Appium with UiAutomator2, put adb on PATH, set `SPECROAM_SERIAL` to its emulator ID and run `npx specroam demo --android`. The SDK includes the test APK. [Setup guide](https://github.com/zhwzhz/specroam/blob/main/GUIDE.md)
+
+Since 0.7.0, SDK exploration defaults to the rule-based planner. For Qwen, set `SPECROAM_ROOT` to a [checkout with the optional model configured](https://github.com/zhwzhz/specroam/blob/main/LIVE.md) and pass `planner: 'qwen'`. Remove a previous override to use the bundled Runner.
 
 Licensed under Apache-2.0.

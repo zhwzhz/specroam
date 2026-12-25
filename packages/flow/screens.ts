@@ -128,8 +128,8 @@ class BrowserScreen implements Screen {
       await this.page.evaluate((v) => {
         Object.assign(window, { catalogNotice: v });
       }, this.profile.catalog === 'catalog-notice');
-      await this.page.setContent(readFileSync('fixtures/catalog.html', 'utf8'));
-    } else await this.page.setContent(readFileSync('fixtures/search.html', 'utf8'));
+      await this.page.setContent(readFileSync(resolve(__dirname, '../../../fixtures/catalog.html'), 'utf8'));
+    } else await this.page.setContent(readFileSync(resolve(__dirname, '../../../fixtures/search.html'), 'utf8'));
   }
   async apply(s: Action, signal: AbortSignal) {
     signal.throwIfAborted();

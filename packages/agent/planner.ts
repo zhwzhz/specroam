@@ -3,6 +3,7 @@ import { randomBytes } from 'node:crypto';
 import { once } from 'node:events';
 import { createInterface } from 'node:readline';
 import { Fault, requireRule } from '../compiler';
+import { modelLauncher } from '../runtime/resources';
 import type { Mission } from './mission';
 
 export interface Option {
@@ -41,7 +42,7 @@ export async function plannerFor(m: Mission, signal: AbortSignal): Promise<Plann
   if (m.planner === 'heuristic') return offline();
   signal.throwIfAborted();
   const key = randomBytes(32).toString('hex');
-  const child = spawn('powershell.exe', ['-NoProfile', '-File', 'scripts/live.ps1', '-AgentService'], {
+  const child = spawn('powershell.exe', ['-NoProfile', '-File', modelLauncher(), '-AgentService'], {
     env: { ...process.env, SPECROAM_AGENT_KEY: key },
     windowsHide: true,
     stdio: ['pipe', 'pipe', 'pipe'],

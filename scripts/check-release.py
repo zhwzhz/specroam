@@ -66,6 +66,20 @@ def check_sdks():
               "Missing Python metadata")
         check(wheel.read(prefix + "licenses/LICENSE") == license_bytes, "Incorrect license in wheel")
         check(b"def explore(" in wheel.read("specroam/__init__.py"), "Missing Python API")
+        check(any(line.startswith("Requires-Dist: nodejs-wheel-binaries") for line in meta),
+              "Missing Python Node runtime dependency")
+        check("specroam/__main__.py" in wheel.namelist(), "Missing Python CLI")
+        bundled = "specroam/_runner/"
+        for dep in root["dependencies"].keys() - {"lucide-static"}:
+            package = json.loads(wheel.read(f"{bundled}node_modules/{dep}/package.json"))
+            check(package["version"] == root["dependencies"][dep], f"Incorrect bundled {dep}")
+        required = ["dist/packages/runtime/server.js", "dist/packages/cli/index.js",
+                    "contracts/flow.schema.json", "contracts/plan.schema.json",
+                    "dist/sdks/typescript/src/runner.proto", "fixtures/search.html",
+                    "fixtures/catalog.html", "build/checkout.apk", "bin/specroam.cjs"]
+        files = {name: wheel.read(bundled + name) for name in required}
+        check(json.loads(wheel.read(bundled + "package.json"))["version"] == version, "Stale Python Runner")
+        check_files(wheel.namelist())
     with tarfile.open(ROOT / f"build/specroam-sdk-{version}.tgz") as tar:
         ts = json.load(tar.extractfile("package/package.json"))
         check(tar.extractfile("package/README.md").read() == (ROOT / "sdks/typescript/README.md").read_bytes(),
@@ -73,9 +87,23 @@ def check_sdks():
         check(ts["name"] == "@specroam/sdk", "Unexpected TypeScript package name")
         check(ts["version"] == version and ts["license"] == license_id, "Incorrect npm metadata")
         check(tar.extractfile("package/LICENSE").read() == license_bytes, "Incorrect npm license")
-        check(tar.extractfile("package/src/runner.proto").read() == (ROOT / "contracts/runner.proto").read_bytes(),
-              "TypeScript SDK contains a stale protocol")
+        check(ts["bin"] == root["bin"], "Missing npm CLI")
+        check(ts["dependencies"] == {k: v for k, v in root["dependencies"].items() if k != "lucide-static"},
+              "npm runtime dependencies differ")
+        check_files(tar.getnames())
+        for path, data in files.items():
+            check(tar.extractfile("package/" + path).read() == data == (ROOT / path).read_bytes(),
+                  f"SDKs differ from build for {path}")
+        check(files["dist/sdks/typescript/src/runner.proto"] == (ROOT / "contracts/runner.proto").read_bytes(),
+              "SDK contains a stale protocol")
     print(f"Verified Python and TypeScript SDKs {version} ({license_id})")
+
+
+def check_files(names):
+    for name in names:
+        check(not set(name.split("/")).intersection({".local", "reports", ".env", ".npmrc", ".."})
+              and not name.endswith((".jks", ".keystore", ".key", ".pem", ".sqlite", ".gguf")),
+              f"Unexpected private file in release: {name}")
 
 
 if __name__ == "__main__":

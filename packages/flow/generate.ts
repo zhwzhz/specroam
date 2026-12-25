@@ -2,6 +2,7 @@ import { spawn } from 'node:child_process';
 import { stringify } from 'yaml';
 import { Action, Flow, Platform, compileFlow } from './compile';
 import { Fault, requireRule } from '../compiler';
+import { modelLauncher } from '../runtime/resources';
 
 export interface Prompt {
   text: string;
@@ -155,7 +156,7 @@ export async function generate(request: Prompt) {
   busy = true;
   try {
     const raw = await new Promise<string>((ok, fail) => {
-      const child = spawn('powershell.exe', ['-NoProfile', '-File', 'scripts/live.ps1', '-Generate'], {
+      const child = spawn('powershell.exe', ['-NoProfile', '-File', modelLauncher(), '-Generate'], {
         env: {
           ...process.env,
           SPECROAM_PROMPT: Buffer.from(

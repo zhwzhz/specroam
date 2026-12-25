@@ -47,7 +47,7 @@ export class Android {
       );
     return data.value;
   }
-  protected async connect(apk = resolve('build/checkout.apk')) {
+  protected async connect(apk = resolve(__dirname, '../../../build/checkout.apk')) {
     requireRule(/^emulator-[0-9]+$/.test(this.serial), 'EMULATOR_REQUIRED');
     requireRule(/^http:\/\/127\.0\.0\.1:\d+$/.test(this.endpoint), 'LOCAL_APPIUM_REQUIRED');
     requireRule(existsSync(apk), 'APK_MISSING');

@@ -53,14 +53,14 @@ maxSteps: 8
 
 ## Python 和 TypeScript
 
-以下代码使用已安装的本地 SDK，默认从当前项目启动 Runner。若调用方位于独立目录，先配置 `SPECROAM_ROOT`。SDK 直接运行 Android 时，调用方需要提供已启动的测试模拟器、Appium 和对应环境变量，或使用上方自动准备环境的命令行入口。
+安装 SDK 后，`Runner.local()` 自动启动包内运行器。示例使用默认规则策略。切换到 `qwen` 前，请按[本地模型指南](LIVE.md)配置源码目录，用 `SPECROAM_ROOT` 指向该目录并显式指定策略。SDK 直接运行 Android 时，调用方需要提供已启动的测试模拟器、Appium 和对应环境变量，或使用上方自动准备环境的命令行入口。
 
 ```python
 from specroam import Runner
 
 with Runner.local() as client:
     handle = client.explore('查找“蓝牙耳机”，验证价格等于“299.00”',
-                            platform="web", profile="demo-catalog", planner="qwen")
+                            platform="web", profile="demo-catalog", planner="heuristic")
     run, report, yaml = handle.exploration()
     print(run.verdict, run.code, (report or {}).get("actual"))
     if yaml:
@@ -73,7 +73,7 @@ import { Runner } from '@specroam/sdk';
 async function testPrice() {
   await using client = await Runner.local();
   const handle = await client.explore('查找“蓝牙耳机”，验证价格等于“299.00”', {
-    platform: 'web', profile: 'demo-catalog', planner: 'qwen', maxSteps: 8
+    platform: 'web', profile: 'demo-catalog', planner: 'heuristic', maxSteps: 8
   });
   const { run, report, regressionYaml } = await handle.exploration();
   console.log(run.verdict, run.code, report?.actual);

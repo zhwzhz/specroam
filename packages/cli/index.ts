@@ -1,19 +1,20 @@
 import { resolve } from 'node:path';
 import { generate } from '../flow/generate';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { compileAny } from '../flow/compile';
 import { Fault } from '../compiler';
 import { builtins } from '../perception';
 import { Runner, exitCode } from '../../sdks/typescript/src';
 
+const studio = existsSync(resolve(__dirname, '../studio/server.js'));
 const help = `SpecRoam · 漫测
 Usage: specroam <command>
 
+  demo [--android]    Explore the built-in storefront and replay the test
   run <plan>          Run a Web or Android mission or flow
   validate <plan>     Validate a YAML or JSON file
   generate <prompt>   Generate a flow [--android] [--qwen] [--out file]
-  get <run-id>        Read a previous run
-  studio              Launch SpecRoam Studio
+  get <run-id>        Read a previous run${studio ? '\n  studio              Launch SpecRoam Studio' : ''}
   --version           Print the version
   --help              Show this help`;
 
@@ -39,9 +40,9 @@ async function cli() {
   ]) {
     if (process.env[name]) process.env[name] = resolve(caller, process.env[name]!);
   }
-  process.env.SPECROAM_ROOT = root;
-  process.chdir(root);
   if (cmd === 'studio') {
+    if (!studio) throw new Error('Studio requires a SpecRoam source checkout.');
+    process.chdir(root);
     require('../studio/server');
     return 0;
   }
@@ -57,7 +58,11 @@ async function cli() {
     else process.stdout.write(result.yamlUtf8);
     return 0;
   }
-  if (!path || !['validate', 'run', 'get'].includes(cmd)) {
+  const valid =
+    cmd === 'demo'
+      ? (!value || value === '--android') && !args.length
+      : path && ['validate', 'run', 'get'].includes(cmd);
+  if (!valid) {
     console.error(help);
     return 2;
   }
@@ -86,7 +91,13 @@ async function cli() {
     console.log(JSON.stringify(await runner.get(path), null, 2));
     return 0;
   }
-  const h = await runner.submitFile(path);
+  const h =
+    cmd === 'demo'
+      ? await runner.explore('Find "蓝牙耳机", verify price equals "299.00"', {
+          platform: value === '--android' ? 'android' : 'web',
+          planner: 'heuristic',
+        })
+      : await runner.submitFile(path);
   const interrupt = () => {
     h.cancel().catch((e) => console.error(e.message));
   };

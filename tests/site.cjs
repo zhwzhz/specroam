@@ -60,6 +60,11 @@ async function main() {
     assert.equal(response.status(), 200);
     assert.equal(await page.getAttribute('html', 'lang'), 'zh-CN');
     assert.match(await page.innerText('h1'), /可复现/);
+    const version = JSON.parse(readFileSync('package.json', 'utf8')).version;
+    assert.ok((await page.getAttribute('.release', 'href')).endsWith('/tag/v' + version));
+    assert.match(await page.innerText('#cli'), /npm install @specroam\/sdk\s+npx specroam demo/);
+    assert.match(await page.innerText('#cli-note'), /python -m specroam demo/);
+    assert.doesNotMatch(await page.textContent('#start'), /SPECROAM_ROOT|npm (ci|run build)/);
     await page.click('.secondary');
     for (const platform of ['web', 'android']) {
       const file = `demo/${platform}.yaml`;

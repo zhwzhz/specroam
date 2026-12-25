@@ -2,7 +2,31 @@
 
 [项目首页](README.md) · [探索 Agent](AGENT.md) · [贡献指南](CONTRIBUTING.md)
 
-## 在新环境安装
+## 安装 SDK
+
+在装有 Edge 的 Windows 电脑上，打开自己的项目目录。选择一种语言即可跑通内置的 Web 测试。
+
+| 环境 | 安装 | 执行示例 | 运行已有用例 |
+| --- | --- | --- | --- |
+| Python 3.11+ | `python -m pip install specroam` | `python -m specroam demo` | `python -m specroam run case.yaml` |
+| Node.js 24+ | `npm install @specroam/sdk` | `npx specroam demo` | `npx specroam run case.yaml` |
+
+运行器、示例网页和测试 APK 已打包。Python 通过 [nodejs-wheel-binaries](https://pypi.org/project/nodejs-wheel-binaries/) 安装独立的 Node.js 24 运行时，无需系统 npm。首次测试无需下载模型。看到 `PASS` 后，从当前项目的 `reports/<runId>/` 查看证据和回放用例。设置 `SPECROAM_REPORTS` 可更改输出路径。
+
+### Android 环境
+
+仅在专用测试模拟器运行。准备好 PATH 中的 adb、带 UiAutomator2 驱动的本地 Appium 和一台已启动的模拟器。用 `adb devices` 核对序列号。以下示例假设 Appium 使用默认回环地址和端口，其他端口可用 `SPECROAM_APPIUM` 指定。
+
+```powershell
+$env:SPECROAM_SERIAL = 'emulator-5574'
+# 选择与你安装的 SDK 对应的一条命令
+python -m specroam demo --android
+npx.cmd specroam demo --android
+```
+
+SDK 会安装示例 APK。若模拟器上有使用其他签名的同包名应用，请使用新的测试模拟器。运行自己的应用时，按[编排指南](FLOW.md)在调用方项目里配置授权目标。Studio 和可选本地 Qwen 模型仍使用源码环境。
+
+## 从源码开发
 
 已验证 Windows 10 x64、Node 24.15、npm 11、Python 3.13、JDK 18、Microsoft Edge。需要 Node 24 或更新版本的内置 SQLite、Python 3.11+。运行 Android 验收还需 JDK、硬件虚拟化和兼容的 Android 模拟器加速环境。
 
@@ -15,12 +39,12 @@ npm.cmd test
 
 Windows 默认使用已安装的 Edge。也可执行 `npx.cmd playwright install chromium`，然后设置 `$env:SPECROAM_BROWSER = 'chromium'`。Python 启动器 `scripts/python.py` 同时支持普通解释器和 Windows 嵌入式解释器。项目包含 Python 生成文件，修改协议后用 `python scripts/python.py scripts/gen-proto.py` 重新生成。
 
-### Android 环境
+### 从源码准备 Android 验收环境
 
 1. 用 Android Studio SDK Manager 或 sdkmanager 安装 `platform-tools`、`emulator`、`platforms;android-34`、`build-tools;34.0.0` 和 `system-images;android-28;default;x86_64`。仅在测试用模拟器上运行。
 2. 将 `JAVA_HOME` 指向 JDK，确保 `javac`、`java`、`keytool` 可用。设置 `ANDROID_HOME` 或将 `-Sdk` 参数传给脚本。若未指定，可在本机的 `.local/android-sdk.txt` 中写入一行 SDK 绝对路径。默认备用目录是 `%LOCALAPPDATA%\specroam-android-lab`。
 3. 执行 `npm.cmd ci --prefix scripts/android` 安装 Appium 3.9.1 与 UiAutomator2 驱动 6.9.3。如果 SDK 的 `automation` 子目录已安装相同版本，脚本也支持从该目录加载。
-4. 运行 `powershell.exe -NoProfile -File .\scripts\accept.ps1`。脚本基于 [SpecRoam28 配置](scripts/android/SpecRoam28.ini) 在项目目录创建或复用测试 AVD。APK 由 aapt2、javac、D8、zipalign 与 apksigner 在本地生成。`build/fixture.jks` 只用于示例调试签名，禁止用于发布。
+4. 运行 `powershell.exe -NoProfile -File .\scripts\accept.ps1`。脚本基于 [SpecRoam28 配置](scripts/android/SpecRoam28.ini) 在项目目录创建或复用测试 AVD。APK 由 aapt2、javac、D8、zipalign 与 apksigner 在本地生成。`build/fixture.jks` 仅用于签署示例 APK，不得用作正式应用发布密钥，也不会放入 SDK。
 
 若已有自行管理的专用模拟器和本机 Appium，可单独调试。以下命令要求 `adb` 在 PATH，设备序列号和 Appium 端口须与当前环境一致。
 
@@ -121,24 +145,18 @@ npm.cmd run demo:py -- --web
 
 ## 用 SDK 编写测试
 
-用 `Runner.local()` 时，先在 SpecRoam 源码根目录执行 `npm.cmd ci` 和 `npm.cmd run build`，再执行 `$env:SPECROAM_ROOT = (Get-Location).Path`。切到自己的测试项目后，在同一个终端内按需安装 Python 或 TypeScript 客户端。
+直接调用 `Runner.local()` 会使用内置运行器。显式传入源码目录或设置 `SPECROAM_ROOT` 可以使用自行构建的运行器，传参优先。升级后若有遗留设置，在 PowerShell 执行 `Remove-Item Env:SPECROAM_ROOT -ErrorAction SilentlyContinue` 即可恢复默认行为。
 
-```powershell
-python -m pip install specroam
-npm.cmd install @specroam/sdk
-```
+SDK 的 `explore` 默认使用本地规则。需要 Qwen 时，请先完成[模型设置](LIVE.md)并显式指定 `qwen` 和对应的运行器目录。YAML 中选择的策略不变。
 
-要从源码打包，在源码目录执行以下命令，生成两个带 Apache-2.0 许可证的本地 SDK 安装包。把 `SPECROAM_ROOT` 指向构建好的运行器根目录，Python 和 TypeScript 客户端均使用这个设置。
+仅在维护 SDK 时需要从源码打包。准备上面的源码依赖、JDK、Android 平台 34 和构建工具 34.0.0。验收脚本会在仓库外创建临时环境安装生成的 wheel 和 tgz。
 
 ```powershell
 npm.cmd run pack:sdk
 python -X utf8 scripts/check-release.py
-$env:SPECROAM_ROOT = (Get-Location).Path
-python -m pip install "$env:SPECROAM_ROOT\build\specroam-0.6.0-py3-none-any.whl"
-npm.cmd install --no-save --package-lock=false "$env:SPECROAM_ROOT\build\specroam-sdk-0.6.0.tgz"
+npm.cmd run test:sdk
+npm.cmd run test:sdk:android
 ```
-
-在独立项目使用时，可先切换到自己的虚拟环境和 npm 项目再执行最后两条安装命令。
 
 在仓库根目录运行 [Python 示例](examples/checkout.py) 或 [TypeScript 示例](examples/checkout.ts)。两个客户端都支持自行启动本地 Runner 和连接同一已启动的 Runner。示例中的 Android 设备需提前就绪。
 

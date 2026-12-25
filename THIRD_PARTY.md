@@ -4,6 +4,8 @@ SpecRoam 的 [Apache-2.0 许可证](LICENSE) 适用于本项目代码。依赖�
 
 ## 运行与构建依赖
 
+从 0.7.0 开始，两个 SDK 附带从本仓库源码编译的示例 APK，不包含签名私钥。Python wheel 在 `specroam/_runner/node_modules` 中附带运行器的 JavaScript 依赖及上游许可证和声明，pip 另行安装 [nodejs-wheel-binaries](https://pypi.org/project/nodejs-wheel-binaries/) 提供的 Node.js 24。npm 通过包管理器安装依赖。浏览器、模拟器、Appium 和模型均需另行准备。
+
 | 组件 | 用途 | 上游许可信息 |
 | --- | --- | --- |
 | @grpc/grpc-js、@grpc/proto-loader、grpcio | SDK 与本地运行器通信 | Apache-2.0 |
